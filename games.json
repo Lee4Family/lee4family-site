@@ -37,6 +37,24 @@
       "store": {
         "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject04"
       }
+    },
+    {
+      "id": "mukbang-cat",
+      "rating": 3,
+      "status": "live",
+      "package": "com.lee4family.jproject08",
+      "name": {
+        "en": "Mukbang Cat",
+        "ko": "먹방 냐모"
+      },
+      "pitch": {
+        "en": "Sort the dishes, stack four of a kind, and feed the streaming cat!",
+        "ko": "같은 음식 4접시를 모아 먹방 방송 중인 냐모에게 서빙하는 정렬 퍼즐!"
+      },
+      "icon": "https://lee4family.com/assets/mukbang-cat/icon.png",
+      "store": {
+        "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject08"
+      }
     }
   ]
 }
