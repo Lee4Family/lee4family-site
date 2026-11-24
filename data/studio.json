@@ -27,6 +27,30 @@
   ],
   "news": [
     {
+      "date": "2026-11-24",
+      "game": "hwani-block",
+      "title": { "en": "Hwani Block is out on Google Play", "ko": "화니 블록, Google Play 출시" },
+      "text": { "en": "Hwani's first game is now open to everyone — fit blocks and grant toy wishes.", "ko": "화니의 첫 게임이 이제 누구에게나 열렸어요 — 블록을 채워 장난감 소원을 들어주세요." }
+    },
+    {
+      "date": "2026-11-21",
+      "game": "lumen-path",
+      "title": { "en": "Lumen Path is out on Google Play", "ko": "루멘 패스, Google Play 출시" },
+      "text": { "en": "Slide tiles to guide the light from the sun to every lamp.", "ko": "타일을 밀어 해에서 전구까지 빛의 길을 잇는 슬라이드 퍼즐이에요." }
+    },
+    {
+      "date": "2026-11-17",
+      "game": "mukbang-cat",
+      "title": { "en": "Mukbang Cat is out on Google Play", "ko": "먹방 냐모, Google Play 출시" },
+      "text": { "en": "Sort the dishes and feed Nyamo the streaming cat — our third release.", "ko": "같은 음식을 모아 먹방 중인 냐모에게 서빙해요 — 세 번째 출시작이에요." }
+    },
+    {
+      "date": "2026-11-14",
+      "game": "legion-hand",
+      "title": { "en": "Legion Hand is out on Google Play", "ko": "레기온 핸드, Google Play 출시" },
+      "text": { "en": "A card roguelike — attack with poker hands and multiply damage with creature combos.", "ko": "포커 족보로 공격하고 크리처 조합으로 피해를 불리는 카드 로그라이크예요." }
+    },
+    {
       "date": "2026-11-14",
       "game": "hwani-sudoku",
       "title": { "en": "Hwani's Sudoku enters closed testing", "ko": "화니의 스도쿠 비공개 테스트 시작" },

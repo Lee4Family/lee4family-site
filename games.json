@@ -55,6 +55,42 @@
       "store": {
         "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject08"
       }
+    },
+    {
+      "id": "lumen-path",
+      "rating": 3,
+      "status": "live",
+      "package": "com.lee4family.jproject05",
+      "name": {
+        "en": "Lumen Path",
+        "ko": "루멘 패스"
+      },
+      "pitch": {
+        "en": "Slide tiles to guide the light from the sun to every lamp.",
+        "ko": "타일을 밀어 해에서 전구까지 빛의 길을 잇는 슬라이드 퍼즐."
+      },
+      "icon": "https://lee4family.com/assets/lumen-path/icon.png",
+      "store": {
+        "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject05"
+      }
+    },
+    {
+      "id": "hwani-block",
+      "rating": 3,
+      "status": "live",
+      "package": "com.lee4family.jproject10",
+      "name": {
+        "en": "Hwani Block",
+        "ko": "화니 블록"
+      },
+      "pitch": {
+        "en": "Fit blocks, clear lines, and grant puppy Hwani's toy wishes. Woof!",
+        "ko": "블록을 채워 줄을 지우고, 강아지 화니의 장난감 소원을 들어주세요. 멍!"
+      },
+      "icon": "https://lee4family.com/assets/hwani-block/icon.png",
+      "store": {
+        "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject10"
+      }
     }
   ]
 }

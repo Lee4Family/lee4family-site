@@ -96,33 +96,6 @@
       }
     },
     {
-      "slug": "lumen-path",
-      "status": "testing",
-      "platform": "Android",
-      "package": "com.lee4family.jproject05",
-      "name": {
-        "en": "Lumen Path",
-        "ko": "루멘 패스"
-      },
-      "pitch": {
-        "en": "Slide tiles to guide the light from the sun to every lamp.",
-        "ko": "타일을 밀어 해에서 전구까지 빛의 길을 잇는 슬라이드 퍼즐."
-      },
-      "art": {
-        "icon": "JProject05-RollTheBall/Art/Store/out/en/icon_512.png",
-        "feature": {
-          "en": "JProject05-RollTheBall/Art/Store/out/en/feature_1024x500.png",
-          "ko": "JProject05-RollTheBall/Art/Store/out/ko/feature_1024x500.png"
-        }
-      },
-      "links": {
-        "privacy": "lumen-path/"
-      },
-      "store": {
-        "kind": "play"
-      }
-    },
-    {
       "slug": "mukbang-cat",
       "status": "live",
       "platform": "Android",
@@ -150,8 +123,35 @@
       }
     },
     {
+      "slug": "lumen-path",
+      "status": "live",
+      "platform": "Android",
+      "package": "com.lee4family.jproject05",
+      "name": {
+        "en": "Lumen Path",
+        "ko": "루멘 패스"
+      },
+      "pitch": {
+        "en": "Slide tiles to guide the light from the sun to every lamp.",
+        "ko": "타일을 밀어 해에서 전구까지 빛의 길을 잇는 슬라이드 퍼즐."
+      },
+      "art": {
+        "icon": "JProject05-RollTheBall/Art/Store/out/en/icon_512.png",
+        "feature": {
+          "en": "JProject05-RollTheBall/Art/Store/out/en/feature_1024x500.png",
+          "ko": "JProject05-RollTheBall/Art/Store/out/ko/feature_1024x500.png"
+        }
+      },
+      "links": {
+        "privacy": "lumen-path/"
+      },
+      "store": {
+        "kind": "play"
+      }
+    },
+    {
       "slug": "hwani-block",
-      "status": "testing",
+      "status": "live",
       "platform": "Android",
       "package": "com.lee4family.jproject10",
       "name": {
