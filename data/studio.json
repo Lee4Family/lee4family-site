@@ -27,6 +27,12 @@
   ],
   "news": [
     {
+      "date": "2026-11-26",
+      "game": "hwani-treasure-hunt",
+      "title": { "en": "Hwani's Treasure Hunt is out on Google Play", "ko": "화니의 보물찾기, Google Play 출시" },
+      "text": { "en": "Hwani's second game is open to everyone — find the hidden toys with pure logic, no guessing.", "ko": "화니의 두 번째 게임이 누구에게나 열렸어요 — 숨긴 장난감을 찍지 않고 논리로 찾아요." }
+    },
+    {
       "date": "2026-11-24",
       "game": "hwani-block",
       "title": { "en": "Hwani Block is out on Google Play", "ko": "화니 블록, Google Play 출시" },

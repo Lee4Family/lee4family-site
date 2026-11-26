@@ -91,6 +91,24 @@
       "store": {
         "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject10"
       }
+    },
+    {
+      "id": "hwani-treasure-hunt",
+      "rating": 3,
+      "status": "live",
+      "package": "com.lee4family.jproject11",
+      "name": {
+        "en": "Hwani's Treasure Hunt",
+        "ko": "화니의 보물찾기"
+      },
+      "pitch": {
+        "en": "Find Hwani's hidden toys with pure logic. No guessing — every puzzle has a path.",
+        "ko": "화니가 숨긴 장난감을 논리로만 찾아요. 찍기 없이 추리로 푸는 퍼즐!"
+      },
+      "icon": "https://lee4family.com/assets/hwani-treasure-hunt/icon.png",
+      "store": {
+        "play": "https://play.google.com/store/apps/details?id=com.lee4family.jproject11"
+      }
     }
   ]
 }
