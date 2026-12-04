@@ -88,6 +88,7 @@ const T = {
     tabs: { all: "All", mobile: "Mobile", pc: "PC", testing: "In testing" },
     status: { live: "Out now", soon: "Coming soon", testing: "Closed test", dev: "In development" },
     getIt: (s) => (s === "play" ? "Get it on Google Play" : `View on ${STORES[s]}`), soonBtn: (s) => `Coming soon to ${STORES[s]}`,
+    soonLink: (s) => (s === "steam" ? "Wishlist on Steam" : `View on ${STORES[s]}`),
     joinTest: "Become a tester", privacy: "Privacy policy", guide: "How to play",
     testerSubject: (n) => `[Tester] ${n}`,
     testerBody: (n) => `Hi Lee4Family,\n\nI'd like to test ${n}.\nGoogle account (Android): \n\n`,
@@ -119,6 +120,7 @@ const T = {
     tabs: { all: "전체", mobile: "모바일", pc: "PC", testing: "테스트 중" },
     status: { live: "출시", soon: "곧 출시", testing: "비공개 테스트", dev: "개발 중" },
     getIt: (s) => (s === "play" ? "Google Play 에서 받기" : `${STORES[s]} 에서 보기`), soonBtn: (s) => `${STORES[s]} 곧 출시`,
+    soonLink: (s) => (s === "steam" ? "Steam 에서 찜하기" : `${STORES[s]} 에서 보기`),
     joinTest: "테스트 참여", privacy: "개인정보처리방침", guide: "플레이 안내",
     characters: "캐릭터 소개", charactersSub: "우리 게임 곳곳에서 만나는 친구들이에요.", appearsIn: "나오는 게임",
     studio: "집에서 만드는 작은 스튜디오",
@@ -157,6 +159,7 @@ function action(g, t, pre) {
   const kind = (g.store && g.store.kind) || "play";
   const name = g.name[t.lang] || g.name.en;
   if (g.status === "live" && storeHref(g, t.lang)) return `<a class="btn primary" href="${storeHref(g, t.lang)}" rel="noopener">${t.getIt(kind)}</a>`;
+  if (g.status === "soon" && g.store && g.store.url) return `<a class="btn primary" href="${g.store.url}" rel="noopener">${t.soonLink(kind)}</a>`; // 출시 예정 페이지가 열렸으면(Steam 찜)
   if (g.status === "soon") return `<span class="btn ghost" aria-disabled="true">${t.soonBtn(kind)}</span>`;
   if (g.status === "testing" && kind === "play") {
     if (t.lang === "ko") return `<a class="btn primary" href="${pre}test/${g.slug}/">${t.joinTest}</a>`;

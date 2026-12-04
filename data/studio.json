@@ -27,6 +27,18 @@
   ],
   "news": [
     {
+      "date": "2026-12-03",
+      "game": "floor-zero",
+      "title": {
+        "en": "Floor Zero: Hunters store page is live on Steam",
+        "ko": "플로어 제로: 헌터스, Steam 상점 페이지 공개"
+      },
+      "text": {
+        "en": "Our first PC game is coming to Steam in Early Access — add it to your wishlist to hear the moment it launches.",
+        "ko": "첫 PC 게임이 Steam 앞서 해보기로 나와요 — 찜해 두시면 출시하는 날 알려 드려요."
+      }
+    },
+    {
       "date": "2026-11-26",
       "game": "hwani-treasure-hunt",
       "title": { "en": "Hwani's Treasure Hunt is out on Google Play", "ko": "화니의 보물찾기, Google Play 출시" },

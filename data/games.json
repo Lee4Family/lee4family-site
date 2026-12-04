@@ -33,7 +33,8 @@
       "status": "soon",
       "platform": "PC",
       "store": {
-        "kind": "stove"
+        "kind": "steam",
+        "url": "https://store.steampowered.com/app/5641410/"
       },
       "name": {
         "en": "Floor Zero: Hunters",
@@ -291,21 +292,26 @@
       }
     },
     {
-      "slug": "idle-rpg",
+      "slug": "figure-keep",
       "status": "dev",
       "platform": "PC",
       "store": {
         "kind": "steam"
       },
       "name": {
-        "en": "Idle RPG (working title)",
-        "ko": "방치형 RPG (가제)"
+        "en": "Figure Keep",
+        "ko": "피규어 킵"
       },
       "pitch": {
-        "en": "Raise a party of hand-painted figurines on a tabletop diorama — an idle clicker RPG with deep, long-term growth.",
-        "ko": "탁자 위 디오라마에 피규어 파티를 올려 두고 키우는, 성장이 깊은 방치형 · 클리커 RPG."
+        "en": "Collect figures of creatures from world myth and set them on a tabletop board — a roguelike deckbuilder where the lane you pick and the order you stack decide every fight.",
+        "ko": "세계 신화 속 존재들의 피규어를 모아 탁자 위 판에 올리는 로그라이크 덱빌더 — 어느 줄에, 어떤 순서로 쌓느냐가 싸움을 가릅니다."
       },
-      "art": {},
+      "art": {
+        "icon": "JProject07-Idle/Docs/Release/Store/AppIcon_256.png",
+        "feature": {
+          "en": "JProject07-Idle/Docs/Release/Store/header.png"
+        }
+      },
       "links": {}
     }
   ]
