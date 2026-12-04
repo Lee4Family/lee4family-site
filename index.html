@@ -36,21 +36,25 @@
       <div class="hero-text">
         <span class="eyebrow">Lee4Family Game Studio</span>
         <h1>Games,<br>made by a family.</h1>
-        <p>We make games for mobile and PC — from quick puzzles to action roguelites. Our Maltese, Hwani, stars in some of them.</p>
+        <p>We make games for PC and mobile — from action roguelites on Steam to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.</p>
         <div class="hero-cta">
           <a class="btn light" href="#games">See our games</a>
-          <a class="btn line" href="https://play.google.com/store/apps/details?id=com.lee4family.Lee42048&hl=en" rel="noopener">Hwani 2048 ↗</a>
+          <a class="btn line" href="https://store.steampowered.com/app/5641410/" rel="noopener">Floor Zero: Hunters ↗</a>
         </div>
       </div>
       <div class="hero-stage">
         <div class="slides" tabindex="0">
-            <a class="slide" href="#2048" aria-label="Hwani 2048">
-              <img src="assets/2048/feature-en.webp" alt="" width="1024" height="500">
-              <span class="cap"><span class="chip live">Out now</span><b>Hwani 2048</b></span>
+            <a class="slide" href="#floor-zero" aria-label="Floor Zero: Hunters">
+              <img src="assets/floor-zero/feature-en.webp" alt="" width="1024" height="500">
+              <span class="cap"><span class="chip soon">Coming soon</span><b>Floor Zero: Hunters</b></span>
             </a>
             <a class="slide" href="#legion-hand" aria-label="Legion Hand">
               <img src="assets/legion-hand/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
               <span class="cap"><span class="chip live">Out now</span><b>Legion Hand</b></span>
+            </a>
+            <a class="slide" href="#2048" aria-label="Hwani 2048">
+              <img src="assets/2048/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+              <span class="cap"><span class="chip live">Out now</span><b>Hwani 2048</b></span>
             </a>
             <a class="slide" href="#mukbang-cat" aria-label="Mukbang Cat">
               <img src="assets/mukbang-cat/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
@@ -68,10 +72,6 @@
               <img src="assets/hwani-treasure-hunt/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
               <span class="cap"><span class="chip live">Out now</span><b>Hwani's Treasure Hunt</b></span>
             </a>
-            <a class="slide" href="#floor-zero" aria-label="Floor Zero: Hunters">
-              <img src="assets/floor-zero/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-              <span class="cap"><span class="chip soon">Coming soon</span><b>Floor Zero: Hunters</b></span>
-            </a>
             <a class="slide" href="#hwani-sudoku" aria-label="Hwani's Sudoku">
               <img src="assets/hwani-sudoku/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
               <span class="cap"><span class="chip testing">Closed test</span><b>Hwani's Sudoku</b></span>
@@ -88,107 +88,13 @@
     <section id="games" class="block">
       <div class="wrap">
         <div class="block-head">
-          <div><h2>Our games</h2><p class="sub">Quick mobile puzzles, cozy collectors and PC action — pick one and play.</p></div>
-          <div class="tabs" role="group"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="mobile" aria-pressed="false">Mobile</button><button type="button" data-f="pc" aria-pressed="false">PC</button><button type="button" data-f="testing" aria-pressed="false">In testing</button></div>
+          <div><h2>Our games</h2><p class="sub">PC action, mobile roguelikes and quick puzzles — pick one and play.</p></div>
+          <nav class="tabs" aria-label="Our games"><a href="#games-pc">PC games</a><a href="#games-mobile">Mobile games</a><a href="#games-puzzle">Puzzle games</a></nav>
         </div>
-        <div class="games-grid">
-        <article class="card" id="2048" data-platform="mobile" data-status="live">
-          <div class="art"><img src="assets/2048/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">Out now</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/2048/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Hwani 2048</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Merge numbers and watch Hwani the puppy grow up — a cozy 2048 puzzle.</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.Lee42048&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/2048/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="legion-hand" data-platform="mobile" data-status="live">
-          <div class="art"><img src="assets/legion-hand/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">Out now</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/legion-hand/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Legion Hand</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Attack with poker hands and multiply your damage with creature combos.</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject04&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/legion-hand/guide/en/">How to play</a> · <a href="https://jeddli.github.io/lee4family-policies/legion-hand/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="mukbang-cat" data-platform="mobile" data-status="live">
-          <div class="art"><img src="assets/mukbang-cat/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">Out now</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/mukbang-cat/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Mukbang Cat</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Sort the dishes, stack four of a kind, and feed the streaming cat!</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject08&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/mukbang-cat/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="lumen-path" data-platform="mobile" data-status="live">
-          <div class="art"><img src="assets/lumen-path/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">Out now</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/lumen-path/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Lumen Path</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Slide tiles to guide the light from the sun to every lamp.</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject05&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/lumen-path/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="hwani-block" data-platform="mobile" data-status="live">
-          <div class="art"><img src="assets/hwani-block/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">Out now</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/hwani-block/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Hwani Block</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Fit blocks, clear lines, and grant puppy Hwani's toy wishes. Woof!</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject10&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-block/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="hwani-treasure-hunt" data-platform="mobile" data-status="live">
-          <div class="art"><img src="assets/hwani-treasure-hunt/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">Out now</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/hwani-treasure-hunt/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Hwani's Treasure Hunt</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Find Hwani's hidden toys with pure logic. No guessing — every puzzle has a path.</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject11&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-treasure-hunt/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="floor-zero" data-platform="pc" data-status="soon">
+        <div class="game-group" id="games-pc">
+          <div class="group-head"><h3>PC games</h3><p>Action and roguelikes on Steam.</p></div>
+          <div class="games-grid">
+        <article class="card" id="floor-zero" data-group="pc" data-status="soon">
           <div class="art"><img src="assets/floor-zero/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
             <span class="chip soon">Coming soon</span>
           </div>
@@ -204,39 +110,7 @@
             <div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/5641410/" rel="noopener">Wishlist on Steam</a></div>
           </div>
         </article>
-        <article class="card" id="hwani-sudoku" data-platform="mobile" data-status="testing">
-          <div class="art"><img src="assets/hwani-sudoku/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip testing">Closed test</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/hwani-sudoku/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Hwani's Sudoku</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Classic sudoku with Hwani the puppy. No guessing — every puzzle solves by logic.</p>
-            <div class="actions"><a class="btn primary" href="mailto:leefourfamily.support@gmail.com?subject=%5BTester%5D%20Hwani's%20Sudoku&body=Hi%20Lee4Family%2C%0A%0AI'd%20like%20to%20test%20Hwani's%20Sudoku.%0AGoogle%20account%20(Android)%3A%20%0A%0A">Become a tester</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-sudoku/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="cube-figurines" data-platform="mobile" data-status="dev">
-          <div class="art"><img src="assets/cube-figurines/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip dev">In development</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="assets/cube-figurines/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>Cube Figurines</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>Paint cute cube figurines by number and collect them on your display shelf.</p>
-            <div class="actions"><span class="links"><a href="https://jeddli.github.io/lee4family-policies/voxel-diorama/">Privacy policy</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="figure-keep" data-platform="pc" data-status="dev">
+        <article class="card" id="figure-keep" data-group="pc" data-status="dev">
           <div class="art"><img src="assets/figure-keep/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
             <span class="chip dev">In development</span>
           </div>
@@ -252,6 +126,145 @@
             <div class="actions"></div>
           </div>
         </article>
+          </div>
+        </div>
+        <div class="game-group" id="games-mobile">
+          <div class="group-head"><h3>Mobile games</h3><p>RPGs and roguelikes for your phone.</p></div>
+          <div class="games-grid">
+        <article class="card" id="legion-hand" data-group="mobile" data-status="live">
+          <div class="art"><img src="assets/legion-hand/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">Out now</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/legion-hand/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Legion Hand</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Attack with poker hands and multiply your damage with creature combos.</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject04&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/legion-hand/guide/en/">How to play</a> · <a href="https://jeddli.github.io/lee4family-policies/legion-hand/">Privacy policy</a></span></div>
+          </div>
+        </article>
+          </div>
+        </div>
+        <div class="game-group" id="games-puzzle">
+          <div class="group-head"><h3>Puzzle games</h3><p>Quick puzzles for a short break — with Hwani and Nyamo.</p></div>
+          <div class="games-grid">
+        <article class="card" id="2048" data-group="puzzle" data-status="live">
+          <div class="art"><img src="assets/2048/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">Out now</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/2048/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Hwani 2048</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Merge numbers and watch Hwani the puppy grow up — a cozy 2048 puzzle.</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.Lee42048&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/2048/">Privacy policy</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="mukbang-cat" data-group="puzzle" data-status="live">
+          <div class="art"><img src="assets/mukbang-cat/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">Out now</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/mukbang-cat/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Mukbang Cat</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Sort the dishes, stack four of a kind, and feed the streaming cat!</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject08&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/mukbang-cat/">Privacy policy</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="lumen-path" data-group="puzzle" data-status="live">
+          <div class="art"><img src="assets/lumen-path/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">Out now</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/lumen-path/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Lumen Path</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Slide tiles to guide the light from the sun to every lamp.</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject05&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/lumen-path/">Privacy policy</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="hwani-block" data-group="puzzle" data-status="live">
+          <div class="art"><img src="assets/hwani-block/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">Out now</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/hwani-block/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Hwani Block</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Fit blocks, clear lines, and grant puppy Hwani's toy wishes. Woof!</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject10&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-block/">Privacy policy</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="hwani-treasure-hunt" data-group="puzzle" data-status="live">
+          <div class="art"><img src="assets/hwani-treasure-hunt/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">Out now</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/hwani-treasure-hunt/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Hwani's Treasure Hunt</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Find Hwani's hidden toys with pure logic. No guessing — every puzzle has a path.</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject11&hl=en" rel="noopener">Get it on Google Play</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-treasure-hunt/">Privacy policy</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="hwani-sudoku" data-group="puzzle" data-status="testing">
+          <div class="art"><img src="assets/hwani-sudoku/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip testing">Closed test</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/hwani-sudoku/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Hwani's Sudoku</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Classic sudoku with Hwani the puppy. No guessing — every puzzle solves by logic.</p>
+            <div class="actions"><a class="btn primary" href="mailto:leefourfamily.support@gmail.com?subject=%5BTester%5D%20Hwani's%20Sudoku&body=Hi%20Lee4Family%2C%0A%0AI'd%20like%20to%20test%20Hwani's%20Sudoku.%0AGoogle%20account%20(Android)%3A%20%0A%0A">Become a tester</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-sudoku/">Privacy policy</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="cube-figurines" data-group="puzzle" data-status="dev">
+          <div class="art"><img src="assets/cube-figurines/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip dev">In development</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="assets/cube-figurines/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>Cube Figurines</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>Paint cute cube figurines by number and collect them on your display shelf.</p>
+            <div class="actions"><span class="links"><a href="https://jeddli.github.io/lee4family-policies/voxel-diorama/">Privacy policy</a></span></div>
+          </div>
+        </article>
+          </div>
         </div>
       </div>
     </section>
@@ -353,7 +366,7 @@
       </div>
       <div>
         <h4>Games</h4>
-        <a href="#2048">Hwani 2048</a><a href="#legion-hand">Legion Hand</a><a href="#mukbang-cat">Mukbang Cat</a><a href="#lumen-path">Lumen Path</a><a href="#hwani-block">Hwani Block</a>
+        <a href="#floor-zero">Floor Zero: Hunters</a><a href="#legion-hand">Legion Hand</a><a href="#2048">Hwani 2048</a><a href="#mukbang-cat">Mukbang Cat</a><a href="#lumen-path">Lumen Path</a>
       </div>
       <div>
         <h4>Contact</h4>
@@ -381,12 +394,6 @@
     ["pointerleave", "focusout"].forEach((e) => track.addEventListener(e, restart));
     restart();
   }
-  const tabs = document.querySelectorAll(".tabs button");
-  tabs.forEach((b) => b.addEventListener("click", () => {
-    tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const f = b.dataset.f;
-    document.querySelectorAll(".games-grid .card").forEach((c) => { c.hidden = !(f === "all" || c.dataset.platform === f || c.dataset.status === f); });
-  }));
 })();
 </script>
 </body>

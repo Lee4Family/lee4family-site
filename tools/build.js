@@ -82,10 +82,10 @@ const T = {
     nav: { games: "Games", characters: "Characters", studio: "Studio", news: "News" },
     eyebrow: "Lee4Family Game Studio",
     hero: "Games,<br>made by a family.",
-    heroSub: "We make games for mobile and PC — from quick puzzles to action roguelites. Our Maltese, Hwani, stars in some of them.",
+    heroSub: "We make games for PC and mobile — from action roguelites on Steam to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.",
     seeGames: "See our games", newTag: "NEW",
-    games: "Our games", gamesSub: "Quick mobile puzzles, cozy collectors and PC action — pick one and play.",
-    tabs: { all: "All", mobile: "Mobile", pc: "PC", testing: "In testing" },
+    games: "Our games", gamesSub: "PC action, mobile roguelikes and quick puzzles — pick one and play.",
+    groups: { pc: ["PC games", "Action and roguelikes on Steam."], mobile: ["Mobile games", "RPGs and roguelikes for your phone."], puzzle: ["Puzzle games", "Quick puzzles for a short break — with Hwani and Nyamo."] },
     status: { live: "Out now", soon: "Coming soon", testing: "Closed test", dev: "In development" },
     getIt: (s) => (s === "play" ? "Get it on Google Play" : `View on ${STORES[s]}`), soonBtn: (s) => `Coming soon to ${STORES[s]}`,
     soonLink: (s) => (s === "steam" ? "Wishlist on Steam" : `View on ${STORES[s]}`),
@@ -114,10 +114,10 @@ const T = {
     nav: { games: "게임", characters: "캐릭터", studio: "스튜디오", news: "소식" },
     eyebrow: "Lee4Family 게임 스튜디오",
     hero: "가족이 함께<br>만드는 게임.",
-    heroSub: "가볍게 즐기는 모바일 퍼즐부터 PC 액션 로그라이트까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.",
+    heroSub: "PC 액션 로그라이트부터 모바일 카드 로그라이크, 가볍게 즐기는 퍼즐까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.",
     seeGames: "게임 보기", newTag: "NEW",
-    games: "우리 게임", gamesSub: "짧게 즐기는 퍼즐, 모으는 재미, PC 액션까지 — 골라서 해 보세요.",
-    tabs: { all: "전체", mobile: "모바일", pc: "PC", testing: "테스트 중" },
+    games: "우리 게임", gamesSub: "PC 액션, 모바일 로그라이크, 짧게 즐기는 퍼즐까지 — 골라서 해 보세요.",
+    groups: { pc: ["PC 게임", "Steam 에서 즐기는 액션 · 로그라이크."], mobile: ["모바일 게임", "폰으로 즐기는 RPG · 로그라이크."], puzzle: ["퍼즐 게임", "짧게 쉬어 가는 퍼즐 — 화니와 냐모가 나와요."] },
     status: { live: "출시", soon: "곧 출시", testing: "비공개 테스트", dev: "개발 중" },
     getIt: (s) => (s === "play" ? "Google Play 에서 받기" : `${STORES[s]} 에서 보기`), soonBtn: (s) => `${STORES[s]} 곧 출시`,
     soonLink: (s) => (s === "steam" ? "Steam 에서 찜하기" : `${STORES[s]} 에서 보기`),
@@ -144,7 +144,9 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const exists = (p) => fs.existsSync(path.join(SITE, p));
 const ageFill = (html, born) => (born ? html.replace("{age}", `<span data-born="${born}">${new Date().getFullYear() - born}</span>`) : html);
 const bySlug = Object.fromEntries(games.map((g) => [g.slug, g]));
-const platformKey = (g) => (g.platform === "PC" ? "pc" : "mobile");
+// 메인 페이지 묶음 = PC 게임 → 모바일 게임 → 퍼즐 게임(genre "puzzle", 맨 아래 — 사용자 2026-12-05)
+const GROUPS = ["pc", "mobile", "puzzle"];
+const groupKey = (g) => (g.platform === "PC" ? "pc" : g.genre === "puzzle" ? "puzzle" : "mobile");
 const featOf = (g, lang) => {
   for (const l of [lang, "en", "ko"]) if (exists(`assets/${g.slug}/feature-${l}.webp`)) return `assets/${g.slug}/feature-${l}.webp`;
   return "";
@@ -179,7 +181,7 @@ function card(g, t, pre) {
   if (g.links.guide) links.push(`<a href="${POLICY_BASE}${g.links.guide[lang] || g.links.guide.en}">${t.guide}</a>`);
   if (g.links.privacy) links.push(`<a href="${POLICY_BASE}${g.links.privacy}">${t.privacy}</a>`);
   return `
-        <article class="card" id="${g.slug}" data-platform="${platformKey(g)}" data-status="${g.status}">
+        <article class="card" id="${g.slug}" data-group="${groupKey(g)}" data-status="${g.status}">
           <div class="art">${feat ? `<img src="${pre}${feat}" alt="" width="1024" height="500" loading="lazy">` : `<div class="placeholder"><img src="${pre}assets/brand/lee4family-symbol.svg" alt="" width="56" height="56"><span>${esc(g.platform)} · ${STORES[kind]}</span></div>`}
             <span class="chip ${g.status}">${t.status[g.status]}</span>
           </div>
@@ -200,7 +202,7 @@ function card(g, t, pre) {
 function page(t, pre, selfUrl, otherHref) {
   const lang = t.lang;
   const order = { live: 0, soon: 1, testing: 2, dev: 3 };
-  const sorted = [...games].sort((a, b) => order[a.status] - order[b.status]);
+  const sorted = [...games].sort((a, b) => GROUPS.indexOf(groupKey(a)) - GROUPS.indexOf(groupKey(b)) || order[a.status] - order[b.status]);
   const slides = sorted.filter((g) => g.status !== "dev" && featOf(g, lang));
   const count = (s) => games.filter((g) => s.includes(g.status)).length;
   const news = studio.news.slice(0, 4);
@@ -276,7 +278,7 @@ function page(t, pre, selfUrl, otherHref) {
         <p>${t.heroSub}</p>
         <div class="hero-cta">
           <a class="btn light" href="#games">${t.seeGames}</a>
-          ${slides[0] && slides[0].status === "live" ? `<a class="btn line" href="${storeHref(slides[0], lang)}" rel="noopener">${esc(slides[0].name[lang] || slides[0].name.en)} ↗</a>` : ""}
+          ${slides[0] && ["live", "soon"].includes(slides[0].status) && storeHref(slides[0], lang) ? `<a class="btn line" href="${storeHref(slides[0], lang)}" rel="noopener">${esc(slides[0].name[lang] || slides[0].name.en)} ↗</a>` : ""}
         </div>
       </div>
       <div class="hero-stage">
@@ -294,10 +296,13 @@ function page(t, pre, selfUrl, otherHref) {
       <div class="wrap">
         <div class="block-head">
           <div><h2>${t.games}</h2><p class="sub">${t.gamesSub}</p></div>
-          <div class="tabs" role="group">${Object.entries(t.tabs).map(([k, v], i) => `<button type="button" data-f="${k}" aria-pressed="${i === 0}">${v}</button>`).join("")}</div>
-        </div>
-        <div class="games-grid">${sorted.map((g) => card(g, t, pre)).join("")}
-        </div>
+          <nav class="tabs" aria-label="${t.games}">${GROUPS.filter((k) => sorted.some((g) => groupKey(g) === k)).map((k) => `<a href="#games-${k}">${t.groups[k][0]}</a>`).join("")}</nav>
+        </div>${GROUPS.filter((k) => sorted.some((g) => groupKey(g) === k)).map((k) => `
+        <div class="game-group" id="games-${k}">
+          <div class="group-head"><h3>${t.groups[k][0]}</h3><p>${t.groups[k][1]}</p></div>
+          <div class="games-grid">${sorted.filter((g) => groupKey(g) === k).map((g) => card(g, t, pre)).join("")}
+          </div>
+        </div>`).join("")}
       </div>
     </section>
 
@@ -378,12 +383,6 @@ function page(t, pre, selfUrl, otherHref) {
     ["pointerleave", "focusout"].forEach((e) => track.addEventListener(e, restart));
     restart();
   }
-  const tabs = document.querySelectorAll(".tabs button");
-  tabs.forEach((b) => b.addEventListener("click", () => {
-    tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const f = b.dataset.f;
-    document.querySelectorAll(".games-grid .card").forEach((c) => { c.hidden = !(f === "all" || c.dataset.platform === f || c.dataset.status === f); });
-  }));
 })();
 </script>
 </body>

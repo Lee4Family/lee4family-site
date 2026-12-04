@@ -163,6 +163,14 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0
   border: 0; background: none; padding: 7px 16px; border-radius: 999px; cursor: pointer;
 }
 .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.tabs a { font-weight: 600; font-size: 14px; color: var(--ink-soft); text-decoration: none; padding: 7px 16px; border-radius: 999px; white-space: nowrap; }
+.tabs a:hover { background: var(--ink); color: var(--cream); }
+/* 묶음(PC · 모바일 · 퍼즐) */
+.game-group { scroll-margin-top: 80px; }
+.game-group + .game-group { margin-top: 56px; }
+.group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 2px solid rgba(58, 46, 39, .1); }
+.group-head h3 { margin: 0; font-size: 26px; }
+.group-head p { margin: 0; color: var(--ink-soft); font-size: 15px; }
 .games-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
 .home .card {
   background: var(--paper); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column;
@@ -269,7 +277,7 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0
   .block { padding: 60px 0; }
   .games-grid { grid-template-columns: 1fr; }
   .tabs { width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .tabs button { flex: 1; white-space: nowrap; padding: 7px 10px; }
+  .tabs button, .tabs a { flex: 1; white-space: nowrap; padding: 7px 10px; text-align: center; }
   /* 폰: 그림 + 이름을 한 줄, 소개는 아래 전체 폭 */
   .char { grid-template-columns: 112px 1fr; gap: 0 14px; padding: 16px 20px 20px 10px; border-radius: 22px; align-items: center; }
   .char::before { width: 140px; height: 140px; left: -16px; top: 70px; }

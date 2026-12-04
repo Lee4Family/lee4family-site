@@ -36,21 +36,25 @@
       <div class="hero-text">
         <span class="eyebrow">Lee4Family 게임 스튜디오</span>
         <h1>가족이 함께<br>만드는 게임.</h1>
-        <p>가볍게 즐기는 모바일 퍼즐부터 PC 액션 로그라이트까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.</p>
+        <p>PC 액션 로그라이트부터 모바일 카드 로그라이크, 가볍게 즐기는 퍼즐까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.</p>
         <div class="hero-cta">
           <a class="btn light" href="#games">게임 보기</a>
-          <a class="btn line" href="https://play.google.com/store/apps/details?id=com.lee4family.Lee42048&hl=ko" rel="noopener">화니 2048 ↗</a>
+          <a class="btn line" href="https://store.steampowered.com/app/5641410/" rel="noopener">플로어 제로: 헌터스 ↗</a>
         </div>
       </div>
       <div class="hero-stage">
         <div class="slides" tabindex="0">
-            <a class="slide" href="#2048" aria-label="화니 2048">
-              <img src="../assets/2048/feature-ko.webp" alt="" width="1024" height="500">
-              <span class="cap"><span class="chip live">출시</span><b>화니 2048</b></span>
+            <a class="slide" href="#floor-zero" aria-label="플로어 제로: 헌터스">
+              <img src="../assets/floor-zero/feature-en.webp" alt="" width="1024" height="500">
+              <span class="cap"><span class="chip soon">곧 출시</span><b>플로어 제로: 헌터스</b></span>
             </a>
             <a class="slide" href="#legion-hand" aria-label="레기온 핸드">
               <img src="../assets/legion-hand/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
               <span class="cap"><span class="chip live">출시</span><b>레기온 핸드</b></span>
+            </a>
+            <a class="slide" href="#2048" aria-label="화니 2048">
+              <img src="../assets/2048/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+              <span class="cap"><span class="chip live">출시</span><b>화니 2048</b></span>
             </a>
             <a class="slide" href="#mukbang-cat" aria-label="먹방 냐모">
               <img src="../assets/mukbang-cat/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
@@ -68,10 +72,6 @@
               <img src="../assets/hwani-treasure-hunt/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
               <span class="cap"><span class="chip live">출시</span><b>화니의 보물찾기</b></span>
             </a>
-            <a class="slide" href="#floor-zero" aria-label="플로어 제로: 헌터스">
-              <img src="../assets/floor-zero/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
-              <span class="cap"><span class="chip soon">곧 출시</span><b>플로어 제로: 헌터스</b></span>
-            </a>
             <a class="slide" href="#hwani-sudoku" aria-label="화니의 스도쿠">
               <img src="../assets/hwani-sudoku/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
               <span class="cap"><span class="chip testing">비공개 테스트</span><b>화니의 스도쿠</b></span>
@@ -88,107 +88,13 @@
     <section id="games" class="block">
       <div class="wrap">
         <div class="block-head">
-          <div><h2>우리 게임</h2><p class="sub">짧게 즐기는 퍼즐, 모으는 재미, PC 액션까지 — 골라서 해 보세요.</p></div>
-          <div class="tabs" role="group"><button type="button" data-f="all" aria-pressed="true">전체</button><button type="button" data-f="mobile" aria-pressed="false">모바일</button><button type="button" data-f="pc" aria-pressed="false">PC</button><button type="button" data-f="testing" aria-pressed="false">테스트 중</button></div>
+          <div><h2>우리 게임</h2><p class="sub">PC 액션, 모바일 로그라이크, 짧게 즐기는 퍼즐까지 — 골라서 해 보세요.</p></div>
+          <nav class="tabs" aria-label="우리 게임"><a href="#games-pc">PC 게임</a><a href="#games-mobile">모바일 게임</a><a href="#games-puzzle">퍼즐 게임</a></nav>
         </div>
-        <div class="games-grid">
-        <article class="card" id="2048" data-platform="mobile" data-status="live">
-          <div class="art"><img src="../assets/2048/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">출시</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/2048/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>화니 2048</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>숫자를 합칠수록 강아지 화니가 자라요 — 포근한 2048 퍼즐</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.Lee42048&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/2048/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="legion-hand" data-platform="mobile" data-status="live">
-          <div class="art"><img src="../assets/legion-hand/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">출시</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/legion-hand/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>레기온 핸드</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>포커 족보로 공격하고 크리처 조합으로 피해를 몇 배씩 불리는 카드 로그라이크.</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject04&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/legion-hand/guide/">플레이 안내</a> · <a href="https://jeddli.github.io/lee4family-policies/legion-hand/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="mukbang-cat" data-platform="mobile" data-status="live">
-          <div class="art"><img src="../assets/mukbang-cat/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">출시</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/mukbang-cat/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>먹방 냐모</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>같은 음식 4접시를 모아 먹방 방송 중인 냐모에게 서빙하는 정렬 퍼즐!</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject08&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/mukbang-cat/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="lumen-path" data-platform="mobile" data-status="live">
-          <div class="art"><img src="../assets/lumen-path/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">출시</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/lumen-path/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>루멘 패스</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>타일을 밀어 해에서 전구까지 빛의 길을 잇는 슬라이드 퍼즐.</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject05&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/lumen-path/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="hwani-block" data-platform="mobile" data-status="live">
-          <div class="art"><img src="../assets/hwani-block/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">출시</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/hwani-block/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>화니 블록</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>블록을 채워 줄을 지우고, 강아지 화니의 장난감 소원을 들어주세요. 멍!</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject10&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-block/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="hwani-treasure-hunt" data-platform="mobile" data-status="live">
-          <div class="art"><img src="../assets/hwani-treasure-hunt/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip live">출시</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/hwani-treasure-hunt/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>화니의 보물찾기</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>화니가 숨긴 장난감을 논리로만 찾아요. 찍기 없이 추리로 푸는 퍼즐!</p>
-            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject11&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-treasure-hunt/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="floor-zero" data-platform="pc" data-status="soon">
+        <div class="game-group" id="games-pc">
+          <div class="group-head"><h3>PC 게임</h3><p>Steam 에서 즐기는 액션 · 로그라이크.</p></div>
+          <div class="games-grid">
+        <article class="card" id="floor-zero" data-group="pc" data-status="soon">
           <div class="art"><img src="../assets/floor-zero/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
             <span class="chip soon">곧 출시</span>
           </div>
@@ -204,39 +110,7 @@
             <div class="actions"><a class="btn primary" href="https://store.steampowered.com/app/5641410/" rel="noopener">Steam 에서 찜하기</a></div>
           </div>
         </article>
-        <article class="card" id="hwani-sudoku" data-platform="mobile" data-status="testing">
-          <div class="art"><img src="../assets/hwani-sudoku/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip testing">비공개 테스트</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/hwani-sudoku/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>화니의 스도쿠</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>강아지 화니와 함께하는 클래식 스도쿠. 찍기 없이 추리로만 풀려요!</p>
-            <div class="actions"><a class="btn primary" href="../test/hwani-sudoku/">테스트 참여</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-sudoku/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="cube-figurines" data-platform="mobile" data-status="dev">
-          <div class="art"><img src="../assets/cube-figurines/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
-            <span class="chip dev">개발 중</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              <img class="icon" src="../assets/cube-figurines/icon.webp" alt="" width="56" height="56" loading="lazy">
-              <div>
-                <h3>큐브 피규어</h3>
-                <span class="platform">Android · Google Play</span>
-              </div>
-            </div>
-            <p>번호대로 칠해 귀여운 큐브 피규어를 완성하고 진열장에 하나씩 모아 보세요.</p>
-            <div class="actions"><span class="links"><a href="https://jeddli.github.io/lee4family-policies/voxel-diorama/">개인정보처리방침</a></span></div>
-          </div>
-        </article>
-        <article class="card" id="figure-keep" data-platform="pc" data-status="dev">
+        <article class="card" id="figure-keep" data-group="pc" data-status="dev">
           <div class="art"><img src="../assets/figure-keep/feature-en.webp" alt="" width="1024" height="500" loading="lazy">
             <span class="chip dev">개발 중</span>
           </div>
@@ -252,6 +126,145 @@
             <div class="actions"></div>
           </div>
         </article>
+          </div>
+        </div>
+        <div class="game-group" id="games-mobile">
+          <div class="group-head"><h3>모바일 게임</h3><p>폰으로 즐기는 RPG · 로그라이크.</p></div>
+          <div class="games-grid">
+        <article class="card" id="legion-hand" data-group="mobile" data-status="live">
+          <div class="art"><img src="../assets/legion-hand/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">출시</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/legion-hand/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>레기온 핸드</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>포커 족보로 공격하고 크리처 조합으로 피해를 몇 배씩 불리는 카드 로그라이크.</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject04&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/legion-hand/guide/">플레이 안내</a> · <a href="https://jeddli.github.io/lee4family-policies/legion-hand/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+          </div>
+        </div>
+        <div class="game-group" id="games-puzzle">
+          <div class="group-head"><h3>퍼즐 게임</h3><p>짧게 쉬어 가는 퍼즐 — 화니와 냐모가 나와요.</p></div>
+          <div class="games-grid">
+        <article class="card" id="2048" data-group="puzzle" data-status="live">
+          <div class="art"><img src="../assets/2048/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">출시</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/2048/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>화니 2048</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>숫자를 합칠수록 강아지 화니가 자라요 — 포근한 2048 퍼즐</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.Lee42048&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/2048/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="mukbang-cat" data-group="puzzle" data-status="live">
+          <div class="art"><img src="../assets/mukbang-cat/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">출시</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/mukbang-cat/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>먹방 냐모</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>같은 음식 4접시를 모아 먹방 방송 중인 냐모에게 서빙하는 정렬 퍼즐!</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject08&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/mukbang-cat/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="lumen-path" data-group="puzzle" data-status="live">
+          <div class="art"><img src="../assets/lumen-path/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">출시</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/lumen-path/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>루멘 패스</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>타일을 밀어 해에서 전구까지 빛의 길을 잇는 슬라이드 퍼즐.</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject05&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/lumen-path/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="hwani-block" data-group="puzzle" data-status="live">
+          <div class="art"><img src="../assets/hwani-block/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">출시</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/hwani-block/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>화니 블록</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>블록을 채워 줄을 지우고, 강아지 화니의 장난감 소원을 들어주세요. 멍!</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject10&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-block/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="hwani-treasure-hunt" data-group="puzzle" data-status="live">
+          <div class="art"><img src="../assets/hwani-treasure-hunt/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip live">출시</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/hwani-treasure-hunt/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>화니의 보물찾기</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>화니가 숨긴 장난감을 논리로만 찾아요. 찍기 없이 추리로 푸는 퍼즐!</p>
+            <div class="actions"><a class="btn primary" href="https://play.google.com/store/apps/details?id=com.lee4family.jproject11&hl=ko" rel="noopener">Google Play 에서 받기</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-treasure-hunt/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="hwani-sudoku" data-group="puzzle" data-status="testing">
+          <div class="art"><img src="../assets/hwani-sudoku/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip testing">비공개 테스트</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/hwani-sudoku/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>화니의 스도쿠</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>강아지 화니와 함께하는 클래식 스도쿠. 찍기 없이 추리로만 풀려요!</p>
+            <div class="actions"><a class="btn primary" href="../test/hwani-sudoku/">테스트 참여</a><span class="links"><a href="https://jeddli.github.io/lee4family-policies/hwani-sudoku/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+        <article class="card" id="cube-figurines" data-group="puzzle" data-status="dev">
+          <div class="art"><img src="../assets/cube-figurines/feature-ko.webp" alt="" width="1024" height="500" loading="lazy">
+            <span class="chip dev">개발 중</span>
+          </div>
+          <div class="body">
+            <div class="head">
+              <img class="icon" src="../assets/cube-figurines/icon.webp" alt="" width="56" height="56" loading="lazy">
+              <div>
+                <h3>큐브 피규어</h3>
+                <span class="platform">Android · Google Play</span>
+              </div>
+            </div>
+            <p>번호대로 칠해 귀여운 큐브 피규어를 완성하고 진열장에 하나씩 모아 보세요.</p>
+            <div class="actions"><span class="links"><a href="https://jeddli.github.io/lee4family-policies/voxel-diorama/">개인정보처리방침</a></span></div>
+          </div>
+        </article>
+          </div>
         </div>
       </div>
     </section>
@@ -353,7 +366,7 @@
       </div>
       <div>
         <h4>게임</h4>
-        <a href="#2048">화니 2048</a><a href="#legion-hand">레기온 핸드</a><a href="#mukbang-cat">먹방 냐모</a><a href="#lumen-path">루멘 패스</a><a href="#hwani-block">화니 블록</a>
+        <a href="#floor-zero">플로어 제로: 헌터스</a><a href="#legion-hand">레기온 핸드</a><a href="#2048">화니 2048</a><a href="#mukbang-cat">먹방 냐모</a><a href="#lumen-path">루멘 패스</a>
       </div>
       <div>
         <h4>문의</h4>
@@ -381,12 +394,6 @@
     ["pointerleave", "focusout"].forEach((e) => track.addEventListener(e, restart));
     restart();
   }
-  const tabs = document.querySelectorAll(".tabs button");
-  tabs.forEach((b) => b.addEventListener("click", () => {
-    tabs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-    const f = b.dataset.f;
-    document.querySelectorAll(".games-grid .card").forEach((c) => { c.hidden = !(f === "all" || c.dataset.platform === f || c.dataset.status === f); });
-  }));
 })();
 </script>
 </body>
