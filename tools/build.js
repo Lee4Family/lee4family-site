@@ -1,13 +1,14 @@
 // Lee4Family 게임 소개 사이트 만들기 — data/games.json · data/studio.json → index.html(영어) · ko/index.html(한국어) · test/ · assets/
 // 쓰는 법(이 저장소 루트에서): node tools/build.js
 //   그림 다시 뽑기: SHARP_DIR=<sharp 를 설치한 폴더> node tools/build.js --art
+//   한 게임만: --art=floor-zero,characters (characters = 캐릭터 그림, brand = 로고)
 //   (--art 가 없으면 assets/ 에 이미 있는 그림을 그대로 쓴다)
 "use strict";
 const fs = require("fs");
 const path = require("path");
 
 const SITE = path.resolve(__dirname, "..");
-const ROOT = path.resolve(SITE, ".."); // 프로젝트 루트 — 게임 저장소들이 나란히 있는 폴더
+const ROOT = process.env.PROJECTS_ROOT || path.resolve(SITE, ".."); // 프로젝트 루트 — 게임 저장소들이 나란히 있는 폴더(이 PC 에 없는 저장소를 임시로 받았으면 PROJECTS_ROOT)
 const POLICY_BASE = "https://jeddli.github.io/lee4family-policies/";
 const SUPPORT = "leefourfamily.support@gmail.com";
 const DOMAIN = "https://lee4family.com/";
@@ -31,12 +32,17 @@ async function buildArt() {
     console.error("sharp 를 못 찾음 — SHARP_DIR 을 sharp 설치 폴더로 주거나 --art 없이 돌린다");
     process.exit(1);
   }
+  const artArg = process.argv.find((a) => a.startsWith("--art")) || "";
+  const only = artArg.includes("=") ? artArg.split("=")[1].split(",") : null;
+  const want = (k) => !only || only.includes(k);
   for (const g of games) {
+    if (!want(g.slug)) continue;
     const out = path.join(SITE, "assets", g.slug);
     fs.mkdirSync(out, { recursive: true });
     const jobs = g.art.icon ? [["icon", g.art.icon, 256]] : [];
     for (const [lang, src] of Object.entries(g.art.feature || {})) jobs.push([`feature-${lang}`, src, 1024]);
     (g.art.shots || []).forEach((src, i) => jobs.push([`shot-${i + 1}`, src, 540]));
+    (g.art.shotsEn || []).forEach((src, i) => jobs.push([`shot-en-${i + 1}`, src, 540]));
     for (const [name, rel, width] of jobs) {
       const src = path.join(ROOT, rel);
       if (!fs.existsSync(src)) { console.warn(`없음: ${rel}`); continue; }
@@ -44,6 +50,7 @@ async function buildArt() {
       await sharp(src).resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toFile(dst);
       console.log(`${g.slug}/${name}.webp  ${(fs.statSync(dst).size / 1024).toFixed(0)} KB`);
     }
+    await buildWide(sharp, g, out);
     // 앱 교차 홍보용 아이콘 — 게임(UE ImageWrapper)이 webp 를 못 읽어 png 로 따로
     if (g.art.icon && fs.existsSync(path.join(ROOT, g.art.icon))) {
       const dst = path.join(out, "icon.png");
@@ -51,16 +58,17 @@ async function buildArt() {
       console.log(`${g.slug}/icon.png  ${(fs.statSync(dst).size / 1024).toFixed(0)} KB`);
     }
   }
-  // 캐릭터 그림 (data/studio.json) — 흰 배경 그대로, 페이지가 곱하기 섞기로 얹는다
+  // 캐릭터 그림 (data/studio.json) — 흰 배경은 바깥쪽만 지워 투명하게(cutWhite)
   const studioData = JSON.parse(fs.readFileSync(path.join(SITE, "data", "studio.json"), "utf8"));
   fs.mkdirSync(path.join(SITE, "assets", "characters"), { recursive: true });
-  for (const c of studioData.characters) {
+  for (const c of want("characters") ? studioData.characters : []) {
     const src = path.join(ROOT, c.art);
     if (!fs.existsSync(src)) { console.warn(`없음: ${c.art}`); continue; }
     const dst = path.join(SITE, "assets", "characters", `${c.id}.webp`);
-    await sharp(src).resize({ width: 420, withoutEnlargement: true }).webp({ quality: 84 }).toFile(dst);
+    await (await cutWhite(sharp, src)).resize({ width: 900, withoutEnlargement: true }).webp({ quality: 88 }).toFile(dst);
     console.log(`characters/${c.id}.webp  ${(fs.statSync(dst).size / 1024).toFixed(0)} KB`);
   }
+  if (!want("brand")) return;
   const logo = path.join(ROOT, "JProject-HQ", "Brand", "logo");
   fs.mkdirSync(path.join(SITE, "assets", "brand"), { recursive: true });
   for (const f of ["lee4family-horizontal.svg", "lee4family-horizontal-dark.svg", "lee4family-symbol.svg"]) {
@@ -70,8 +78,70 @@ async function buildArt() {
   await sharp(path.join(logo, "lee4family-symbol-cream_512.png")).resize(1200, 630, { fit: "contain", background: "#F2E9D6" }).png().toFile(path.join(SITE, "assets", "brand", "og.png"));
 }
 
+// 큰 칸 그림 — 넓은 그림 두 크기 + 폰용 자른 그림, 투명 로고, 가로 스크린샷, 무음 반복 영상
+async function buildWide(sharp, g, out) {
+  const a = g.art;
+  const src = (rel) => { const p = path.join(ROOT, rel); if (fs.existsSync(p)) return p; console.warn(`없음: ${rel}`); return ""; };
+  const save = async (img, name, quality = 80) => {
+    const dst = path.join(out, `${name}.webp`);
+    await img.webp({ quality }).toFile(dst);
+    console.log(`${g.slug}/${name}.webp  ${(fs.statSync(dst).size / 1024).toFixed(0)} KB`);
+  };
+  const hero = a.hero && src(a.hero);
+  if (hero) {
+    await save(sharp(hero).resize({ width: 2880 }), "hero");
+    await save(sharp(hero).resize({ width: 1920 }), "hero-m");
+    const [left, top, width, height] = a.heroCrop;
+    await save(sharp(hero).extract({ left, top, width, height }).resize({ width: 1080 }), "hero-s");
+  }
+  const logo = a.logo && src(a.logo);
+  if (logo) await save(sharp(await sharp(logo).trim().toBuffer()).resize({ width: 900, withoutEnlargement: true }), "logo", 90);
+  let i = 0;
+  for (const rel of a.screens || []) { i += 1; const p = src(rel); if (p) await save(sharp(p).resize({ width: 1280 }), `screen-${i}`, 78); }
+  const clip = a.clip && src(a.clip.src);
+  if (clip) {
+    const dst = path.join(out, "clip.mp4");
+    const r = require("child_process").spawnSync("ffmpeg", ["-v", "error", "-y", "-i", clip, "-t", String(a.clip.dur), "-an", "-vf", `crop=${a.clip.crop},scale=720:-2`, "-c:v", "libx264", "-crf", "27", "-preset", "slow", "-pix_fmt", "yuv420p", "-movflags", "+faststart", dst], { stdio: "inherit" });
+    if (r.status !== 0) throw new Error(`ffmpeg 실패: ${a.clip.src}`);
+    console.log(`${g.slug}/clip.mp4  ${(fs.statSync(dst).size / 1024).toFixed(0)} KB`);
+  }
+}
+
+// 흰 배경 지우기 — 가장자리에서 이어진 흰색만(몸 안쪽 흰색은 남는다), 경계는 밝기만큼 부드럽게
+async function cutWhite(sharp, src) {
+  const { data: px, info } = await sharp(src).removeAlpha().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const low = (p) => Math.min(px[p * 4], px[p * 4 + 1], px[p * 4 + 2]);
+  const bg = new Uint8Array(w * h);
+  const stack = [];
+  const push = (p) => { if (!bg[p] && low(p) > 238) { bg[p] = 1; stack.push(p); } };
+  for (let x = 0; x < w; x++) { push(x); push((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { push(y * w); push(y * w + w - 1); }
+  while (stack.length) {
+    const p = stack.pop(), x = p % w;
+    if (x > 0) push(p - 1);
+    if (x < w - 1) push(p + 1);
+    if (p >= w) push(p - w);
+    if (p < w * (h - 1)) push(p + w);
+  }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const p = y * w + x;
+    if (bg[p]) { px[p * 4 + 3] = 0; continue; }
+    let edge = false;
+    for (let dy = -2; dy <= 2 && !edge; dy++) for (let dx = -2; dx <= 2; dx++) {
+      const X = x + dx, Y = y + dy;
+      if (X >= 0 && Y >= 0 && X < w && Y < h && bg[Y * w + X]) { edge = true; break; }
+    }
+    if (!edge) continue;
+    const a = (255 - low(p)) / 255; // 흰 바탕 위에 섞인 만큼을 되돌린다
+    for (let c = 0; c < 3; c++) px[p * 4 + c] = Math.max(0, Math.min(255, Math.round((px[p * 4 + c] - 255 * (1 - a)) / Math.max(a, 0.01))));
+    px[p * 4 + 3] = Math.round(a * 255);
+  }
+  return sharp(await sharp(px, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer()).trim();
+}
+
 // ---------- 메인 페이지 (index.html 영어 · ko/index.html 한국어) ----------
-// 구성: 위 메뉴 · 히어로(대표 그림 넘김) · 새 소식 띠 · 게임(탭) · 캐릭터 · 스튜디오(숫자) · 소식 · 테스터 띠 · 아래 바닥
+// 구성: 첫 화면 = 맨 앞 PC 게임 · 게임 아이콘 줄 · 게임마다 화면 전체 칸(PC → 모바일) · 퍼즐 묶음 · 캐릭터 · 스튜디오 · 소식 · 테스터 띠 · 바닥. 스타일 = assets/home.css
 // 정본: data/games.json(게임) · data/studio.json(캐릭터 · 소식)
 const studio = JSON.parse(fs.readFileSync(path.join(SITE, "data", "studio.json"), "utf8"));
 
@@ -178,69 +248,129 @@ function action(g, t, pre) {
   return "";
 }
 
-function card(g, t, pre) {
-  const lang = t.lang;
-  const name = g.name[lang] || g.name.en;
-  const feat = featOf(g, lang);
-  const icon = `assets/${g.slug}/icon.webp`;
-  const links = [];
-  if (g.links.guide) links.push(`<a href="${POLICY_BASE}${g.links.guide[lang] || g.links.guide.en}">${t.guide}</a>`);
-  if (g.links.privacy) links.push(`<a href="${POLICY_BASE}${g.links.privacy}">${t.privacy}</a>`);
-  return `
-        <article class="card" id="${g.slug}" data-group="${groupKey(g)}" data-status="${g.status}">
-          <div class="art">${feat ? `<img src="${pre}${feat}" alt="" width="1024" height="500" loading="lazy">` : `<div class="placeholder"><img src="${pre}assets/brand/lee4family-symbol.svg" alt="" width="56" height="56"><span>${esc(g.platform)} · ${storeNames(g)}</span></div>`}
-            <span class="chip ${g.status}">${t.status[g.status]}</span>
-          </div>
-          <div class="body">
-            <div class="head">
-              ${exists(icon) ? `<img class="icon" src="${pre}${icon}" alt="" width="56" height="56" loading="lazy">` : ""}
-              <div>
-                <h3>${esc(name)}</h3>
-                <span class="platform">${esc(g.platform)} · ${storeNames(g)}</span>
-              </div>
-            </div>
-            <p>${esc(g.pitch[lang] || g.pitch.en)}</p>
-            <div class="actions">${action(g, t, pre)}${alsoActions(g, t)}${links.length ? `<span class="links">${links.join(" · ")}</span>` : ""}</div>
-          </div>
-        </article>`;
+const FONT_CSS = "https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css";
+const nameOf = (g, t) => g.name[t.lang] || g.name.en;
+const pitchOf = (g, t) => g.pitch[t.lang] || g.pitch.en;
+
+// "STOVE 출시 · Steam 곧 출시" — 스토어마다 상태가 다르면 하나씩
+const storeLine = (g, t) => [{ kind: (g.store && g.store.kind) || "play", status: g.status }, ...((g.store && g.store.also) || [])]
+  .map((s) => (t.lang === "en" ? `${t.status[s.status]} on ${STORES[s.kind]}` : `${STORES[s.kind]} ${t.status[s.status]}`)).join(" · ");
+
+function links(g, t) {
+  const out = [];
+  if (g.links && g.links.guide) out.push(`<a href="${POLICY_BASE}${g.links.guide[t.lang] || g.links.guide.en}">${t.guide}</a>`);
+  if (g.links && g.links.privacy) out.push(`<a href="${POLICY_BASE}${g.links.privacy}">${t.privacy}</a>`);
+  return out.length ? `<p class="links">${out.join("")}</p>` : "";
 }
+
+// 넓은 그림(hero) — 폰은 주인공만 자른 정사각 그림
+const wideArt = (g, pre, cls, eager) => `<picture class="${cls}">
+      <source media="(max-width: 700px)" srcset="${pre}assets/${g.slug}/hero-s.webp">
+      <img src="${pre}assets/${g.slug}/hero-m.webp" srcset="${pre}assets/${g.slug}/hero-m.webp 1920w, ${pre}assets/${g.slug}/hero.webp 2880w" sizes="130vw" alt="" width="2880" height="930"${eager ? ` fetchpriority="high"` : ` loading="lazy"`}>
+    </picture>`;
+
+const logoOr = (g, t, pre) => (exists(`assets/${g.slug}/logo.webp`)
+  ? `<h2 class="logo-title"><img src="${pre}assets/${g.slug}/logo.webp" alt="${esc(nameOf(g, t))}"></h2>`
+  : `<h2>${esc(nameOf(g, t))}</h2>`);
+
+const info = (g, t, pre) => `<div class="info">
+          <p class="where">${esc(g.platform)} · ${storeLine(g, t)}</p>
+          <p class="pitch">${esc(pitchOf(g, t))}</p>
+          <div class="actions">${action(g, t, pre)}${alsoActions(g, t)}</div>
+          ${links(g, t)}
+        </div>`;
+
+// 무음 반복 영상 + 가로 스크린샷
+function media(g, t, pre) {
+  const shots = (g.art.screens || []).map((_, i) => `assets/${g.slug}/screen-${i + 1}.webp`).filter(exists);
+  const clip = `assets/${g.slug}/clip.mp4`;
+  if (!shots.length) return "";
+  return `
+    <div class="media${exists(clip) ? " has-clip" : ""}">
+      ${exists(clip) ? `<video src="${pre}${clip}" autoplay muted loop playsinline width="720" height="720" aria-label="${esc(nameOf(g, t))}"></video>` : ""}${shots.map((s) => `
+      <img src="${pre}${s}" alt="" width="1280" height="720" loading="lazy">`).join("")}
+    </div>`;
+}
+
+// 퍼즐이 아닌 게임 = 화면 전체 칸. hero 그림이 있으면 넓은 그림, 없으면 피처 그림 + 폰 화면
+function panel(g, t, pre) {
+  if (exists(`assets/${g.slug}/hero.webp`)) return `
+  <section class="panel wide" id="${g.slug}">
+    ${wideArt(g, pre, "wide-art", false)}
+    <div class="wrap title-row">${logoOr(g, t, pre)}
+        ${info(g, t, pre)}
+    </div>${media(g, t, pre)}
+  </section>`;
+  // 글이 들어간 폰 화면 — 영어판은 영어 그림만(없으면 안 보인다)
+  const en = t.lang === "en";
+  const phones = ((en ? g.art.shotsEn : g.art.shots) || []).map((_, i) => `assets/${g.slug}/shot-${en ? "en-" : ""}${i + 1}.webp`).filter(exists);
+  return `
+  <section class="panel phone" id="${g.slug}">
+    <div class="wrap phone-grid">
+      <img class="key" src="${pre}${featOf(g, t.lang)}" alt="" width="1024" height="500" loading="lazy">
+      <div>${logoOr(g, t, pre)}
+        ${info(g, t, pre)}
+      </div>
+    </div>${phones.length ? `
+    <div class="wrap phones">${phones.map((s) => `<img src="${pre}${s}" alt="" width="540" height="960" loading="lazy">`).join("")}</div>` : ""}
+  </section>`;
+}
+
+// 퍼즐 줄 나누기 — 마지막 줄에 한 칸만 남지 않게 3칸 · 4칸 줄로 (7 → 3 + 4)
+function spans(n) {
+  const rows = [];
+  let left = n;
+  while (left > 0) {
+    const take = left === 4 ? 4 : left === 5 || left === 2 ? 2 : left % 3 === 0 || left < 3 ? Math.min(3, left) : left % 3 === 1 ? 3 : 4;
+    rows.push(take); left -= take;
+  }
+  return rows.flatMap((r) => Array(r).fill(12 / r));
+}
+
+const puzzle = (g, t, pre, span) => `
+        <article class="puzzle s${span}" id="${g.slug}">
+          <img src="${pre}${featOf(g, t.lang)}" alt="" width="1024" height="500" loading="lazy">
+          <h3>${esc(nameOf(g, t))}${g.status === "live" ? "" : ` <span>${t.status[g.status]}</span>`}</h3>
+          <p>${esc(pitchOf(g, t))}</p>
+          <div class="actions">${action(g, t, pre)}</div>
+          ${links(g, t)}
+        </article>`;
 
 function page(t, pre, selfUrl, otherHref) {
   const lang = t.lang;
   const order = { live: 0, soon: 1, testing: 2, dev: 3 };
   const sorted = [...games].sort((a, b) => GROUPS.indexOf(groupKey(a)) - GROUPS.indexOf(groupKey(b)) || order[a.status] - order[b.status]);
-  const slides = sorted.filter((g) => g.status !== "dev" && featOf(g, lang));
+  const big = sorted.filter((g) => groupKey(g) !== "puzzle");
+  const puzzles = sorted.filter((g) => groupKey(g) === "puzzle");
+  const top = big.find((g) => exists(`assets/${g.slug}/hero.webp`)); // 첫 화면 = 맨 앞 PC 게임
   const count = (s) => games.filter((g) => s.includes(g.status)).length;
   const news = studio.news.slice(0, 4);
-  const latest = news[0];
-  const gName = (slug) => (bySlug[slug] ? bySlug[slug].name[lang] || bySlug[slug].name.en : slug);
+  const gName = (slug) => nameOf(bySlug[slug], t);
   const nav = Object.entries(t.nav).map(([k, v]) => `<a href="#${k}">${v}</a>`).join("");
+  const span = spans(puzzles.length);
 
-  const heroSlides = slides.map((g, i) => `
-            <a class="slide" href="#${g.slug}" aria-label="${esc(g.name[lang] || g.name.en)}">
-              <img src="${pre}${featOf(g, lang)}" alt="" width="1024" height="500"${i ? ` loading="lazy"` : ""}>
-              <span class="cap"><span class="chip ${g.status}">${t.status[g.status]}</span><b>${esc(g.name[lang] || g.name.en)}</b></span>
-            </a>`).join("");
-  const dots = slides.map((g, i) => `<button type="button" aria-label="${i + 1}"${i ? "" : ` aria-current="true"`}></button>`).join("");
+  const lineup = sorted.filter((g) => exists(`assets/${g.slug}/icon.webp`)).map((g) => `
+        <a href="#${g.slug}"><img src="${pre}assets/${g.slug}/icon.webp" alt="" width="256" height="256" loading="lazy"><span>${esc(nameOf(g, t))}</span></a>`).join("");
 
   const chars = studio.characters.map((c) => `
-        <article class="char">
-          <div class="char-art">${exists(`assets/characters/${c.id}.webp`) ? `<img src="${pre}assets/characters/${c.id}.webp" alt="${esc(c.name[lang])}" width="420" height="420" loading="lazy">` : ""}</div>
-          <div class="char-body">
-            <span class="role">${esc(c.role[lang])}</span>
-            <h3>${esc(c.name[lang])}</h3>
-            <p>${ageFill(esc(c.bio[lang]), c.born)}</p>
-            <p class="appears">${t.appearsIn}: ${c.games.filter((s) => bySlug[s]).map((s) => `<a href="#${s}">${esc(gName(s))}</a>`).join(" · ")}</p>
-          </div>
-        </article>`).join("");
+    <article class="char ${c.id}">
+      <img src="${pre}assets/characters/${c.id}.webp" alt="${esc(c.name[lang])}" loading="lazy">
+      <div>
+        <h3>${esc(c.name[lang])}</h3>
+        <p class="role">${esc(c.role[lang])}</p>
+        <p>${ageFill(esc(c.bio[lang]), c.born)}</p>
+        <p class="appears">${t.appearsIn} ${c.games.filter((s) => bySlug[s]).map((s) => `<a href="#${s}">${esc(gName(s))}</a>`).join(" ")}</p>
+      </div>
+    </article>`).join("");
 
   const newsItems = news.map((n) => `
         <li>
-          <time datetime="${n.date}">${t.dateFmt(n.date)}</time>
+          ${exists(`assets/${n.game}/icon.webp`) ? `<img src="${pre}assets/${n.game}/icon.webp" alt="" width="72" height="72" loading="lazy">` : "<span></span>"}
           <div>
             <h3>${bySlug[n.game] ? `<a href="#${n.game}">${esc(n.title[lang])}</a>` : esc(n.title[lang])}</h3>
             <p>${esc(n.text[lang])}</p>
           </div>
+          <time datetime="${n.date}">${t.dateFmt(n.date)}</time>
         </li>`).join("");
 
   return `<!doctype html>
@@ -250,7 +380,7 @@ function page(t, pre, selfUrl, otherHref) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t.title}</title>
 <meta name="description" content="${esc(t.desc)}">
-<meta name="theme-color" content="#3A2E27">
+<meta name="theme-color" content="#100d17">
 <link rel="canonical" href="${selfUrl}">
 <link rel="alternate" hreflang="en" href="${DOMAIN}">
 <link rel="alternate" hreflang="ko" href="${DOMAIN}ko/">
@@ -262,134 +392,102 @@ function page(t, pre, selfUrl, otherHref) {
 <meta property="og:url" content="${selfUrl}">
 <link rel="icon" href="${pre}assets/brand/lee4family-symbol.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${pre}assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${pre}assets/site.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="${FONT_CSS}">
+<link rel="stylesheet" href="${pre}assets/home.css">
 </head>
-<body class="home">
+<body>
   <header class="nav">
-    <div class="wrap">
-      <a href="${pre || "./"}" class="logo"><img src="${pre}assets/brand/lee4family-horizontal.svg" alt="Lee4Family" width="150" height="36"></a>
-      <nav aria-label="main">${nav}</nav>
-      <a class="lang" href="${otherHref}" hreflang="${lang === "en" ? "ko" : "en"}" title="${t.other}">${t.otherShort}</a>
-    </div>
+    <a href="${pre || "./"}" class="logo"><picture><source media="(max-width: 700px)" srcset="${pre}assets/brand/lee4family-symbol.svg"><img src="${pre}assets/brand/lee4family-horizontal-dark.svg" alt="Lee4Family"></picture></a>
+    <nav aria-label="main">${nav}</nav>
+    <a class="lang" href="${otherHref}" hreflang="${lang === "en" ? "ko" : "en"}" title="${t.other}">${t.otherShort}</a>
   </header>
 
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-text">
-        <span class="eyebrow">${t.eyebrow}</span>
-        <h1>${t.hero}</h1>
-        <p>${t.heroSub}</p>
-        <div class="hero-cta">
-          <a class="btn light" href="#games">${t.seeGames}</a>
-          ${slides[0] && ["live", "soon"].includes(slides[0].status) && storeHref(slides[0], lang) ? `<a class="btn line" href="${storeHref(slides[0], lang)}" rel="noopener">${esc(slides[0].name[lang] || slides[0].name.en)} ↗</a>` : ""}
-        </div>
-      </div>
-      <div class="hero-stage">
-        <div class="slides" tabindex="0">${heroSlides}
-        </div>
-        <div class="dots">${dots}</div>
+  <main>
+  <section class="panel top" id="${top.slug}">
+    ${wideArt(top, pre, "top-art", true)}
+    <div class="wrap top-text">
+      <h1>${t.hero}</h1>
+      <p>${t.heroSub}</p>
+    </div>
+    <div class="wrap title-row">${logoOr(top, t, pre)}
+        ${info(top, t, pre)}
+    </div>${media(top, t, pre)}
+  </section>
+
+  <nav class="lineup" id="games" aria-label="${t.games}">
+    <div class="wrap">${lineup}
+    </div>
+  </nav>
+${big.filter((g) => g !== top).map((g) => panel(g, t, pre)).join("\n")}
+
+  <section class="puzzles" id="games-puzzle">
+    <div class="wrap">
+      <div class="head"><h2>${t.groups.puzzle[0]}</h2><p>${t.groups.puzzle[1]}</p></div>
+      <div class="puzzle-grid">${puzzles.map((g, i) => puzzle(g, t, pre, span[i])).join("")}
       </div>
     </div>
   </section>
 
-  ${latest ? `<a class="ticker" href="#news"><span class="wrap"><span class="new">${t.newTag}</span><time datetime="${latest.date}">${t.dateFmt(latest.date)}</time><span class="tk">${esc(latest.title[lang])}</span><span class="arrow">→</span></span></a>` : ""}
+  <section class="chars" id="characters" aria-label="${t.characters}">${chars}
+  </section>
 
-  <main>
-    <section id="games" class="block">
-      <div class="wrap">
-        <div class="block-head">
-          <div><h2>${t.games}</h2><p class="sub">${t.gamesSub}</p></div>
-          <nav class="tabs" aria-label="${t.games}">${GROUPS.filter((k) => sorted.some((g) => groupKey(g) === k)).map((k) => `<a href="#games-${k}">${t.groups[k][0]}</a>`).join("")}</nav>
-        </div>${GROUPS.filter((k) => sorted.some((g) => groupKey(g) === k)).map((k) => `
-        <div class="game-group" id="games-${k}">
-          <div class="group-head"><h3>${t.groups[k][0]}</h3><p>${t.groups[k][1]}</p></div>
-          <div class="games-grid">${sorted.filter((g) => groupKey(g) === k).map((g) => card(g, t, pre)).join("")}
-          </div>
-        </div>`).join("")}
-      </div>
-    </section>
+  <section class="studio" id="studio">
+    <div class="wrap">
+      <h2>${t.studio}</h2>
+      <p class="lead">${t.studioText}</p>
+      <dl class="stats">
+        <div><dt>${t.stats.live}</dt><dd>${count(["live"])}</dd></div>
+        <div><dt>${t.stats.testing}</dt><dd>${count(["testing", "soon"])}</dd></div>
+        <div><dt>${t.stats.dev}</dt><dd>${count(["dev"])}</dd></div>
+      </dl>
+      <ul class="pillars">${t.pillars.map(([h, p]) => `
+        <li><h3>${h}</h3><p>${p}</p></li>`).join("")}
+      </ul>
+    </div>
+  </section>
 
-    <section id="characters" class="block tint">
-      <div class="wrap">
-        <div class="block-head"><div><h2>${t.characters}</h2><p class="sub">${t.charactersSub}</p></div></div>
-        <div class="chars">${chars}
-        </div>
-      </div>
-    </section>
+  <section class="news" id="news">
+    <div class="wrap">
+      <h2>${t.news}</h2>
+      <ul>${newsItems}
+      </ul>
+    </div>
+  </section>
 
-    <section id="studio" class="block">
-      <div class="wrap studio-grid">
-        <div>
-          <h2>${t.studio}</h2>
-          <p class="lead">${t.studioText}</p>
-          <div class="stats">
-            <div><b>${count(["live"])}</b><span>${t.stats.live}</span></div>
-            <div><b>${count(["testing", "soon"])}</b><span>${t.stats.testing}</span></div>
-            <div><b>${count(["dev"])}</b><span>${t.stats.dev}</span></div>
-          </div>
-        </div>
-        <ul class="pillars">${t.pillars.map(([h, p], i) => `
-          <li><span class="num">0${i + 1}</span><div><h3>${h}</h3><p>${p}</p></div></li>`).join("")}
-        </ul>
-      </div>
-    </section>
-
-    <section id="news" class="block tint">
-      <div class="wrap">
-        <div class="block-head"><div><h2>${t.news}</h2></div></div>
-        <ul class="news">${newsItems}
-        </ul>
-      </div>
-    </section>
-
-    <section class="band">
-      <div class="wrap band-inner">
-        <div><h2>${t.band}</h2><p>${t.bandSub}</p></div>
-        <a class="btn light" href="${t.bandHref(pre)}">${t.bandBtn}</a>
-      </div>
-    </section>
+  <section class="band">
+    <div class="wrap">
+      <div><h2>${t.band}</h2><p>${t.bandSub}</p></div>
+      <a class="btn primary" href="${t.bandHref(pre)}">${t.bandBtn}</a>
+    </div>
+  </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap foot-grid">
+  <footer>
+    <div class="wrap">
       <div>
-        <img src="${pre}assets/brand/lee4family-horizontal-dark.svg" alt="Lee4Family" width="150" height="36">
+        <img src="${pre}assets/brand/lee4family-horizontal-dark.svg" alt="Lee4Family" width="170" height="40">
         <p>${t.desc}</p>
       </div>
+      <div>${sorted.filter((g) => g.status !== "dev").map((g) => `<a href="#${g.slug}">${esc(nameOf(g, t))}</a>`).join("")}</div>
       <div>
-        <h4>${t.nav.games}</h4>
-        ${sorted.filter((g) => g.status !== "dev").slice(0, 5).map((g) => `<a href="#${g.slug}">${esc(g.name[lang] || g.name.en)}</a>`).join("")}
-      </div>
-      <div>
-        <h4>${t.contact}</h4>
         <a href="mailto:${SUPPORT}">${SUPPORT}</a>
         <a href="${POLICY_BASE}">${t.policies}</a>
         <a href="${otherHref}" hreflang="${lang === "en" ? "ko" : "en"}">${t.other}</a>
       </div>
+      <p class="copy">© ${new Date().getFullYear()} Lee4Family</p>
     </div>
-    <div class="wrap"><p class="copy">© ${new Date().getFullYear()} Lee4Family</p></div>
   </footer>
 <script>
-(() => {
+{
   document.querySelectorAll("[data-born]").forEach((e) => { e.textContent = new Date().getFullYear() - Number(e.dataset.born); });
-  const track = document.querySelector(".slides");
-  if (track) {
-    const slides = [...track.children], dots = [...document.querySelectorAll(".dots button")];
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let i = 0, timer = 0, settle = 0;
-    const go = (n) => { i = (n + slides.length) % slides.length; track.scrollTo({ left: slides[i].offsetLeft, behavior: reduce ? "auto" : "smooth" }); };
-    const mark = () => { i = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, k) => d.setAttribute("aria-current", String(k === i))); };
-    const restart = () => { clearInterval(timer); if (!reduce && slides.length > 1) timer = setInterval(() => go(i + 1), 5000); };
-    track.addEventListener("scroll", () => { clearTimeout(settle); settle = setTimeout(mark, 80); });
-    dots.forEach((d, k) => d.addEventListener("click", () => { go(k); restart(); }));
-    ["pointerenter", "focusin", "touchstart"].forEach((e) => track.addEventListener(e, () => clearInterval(timer), { passive: true }));
-    ["pointerleave", "focusout"].forEach((e) => track.addEventListener(e, restart));
-    restart();
-  }
-})();
+  const bar = document.querySelector(".nav");
+  const mark = () => bar.classList.toggle("solid", scrollY > 40);
+  addEventListener("scroll", mark, { passive: true });
+  mark();
+  // 움직임을 줄여 달라는 기기에서는 영상을 멈추고 재생 단추를 보인다
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+}
 </script>
 </body>
 </html>
@@ -601,7 +699,7 @@ function buildFeed() {
 }
 
 (async () => {
-  if (process.argv.includes("--art")) await buildArt();
+  if (process.argv.some((a) => a === "--art" || a.startsWith("--art="))) await buildArt();
   const feed = buildFeed();
   console.log(`games.json(앱 교차 홍보) — ${feed.length ? feed.join(" · ") : "없음"}`);
   fs.writeFileSync(path.join(SITE, "index.html"), page(T.en, "", DOMAIN, "ko/"));

@@ -11,7 +11,7 @@
         "ko": "Lee4Family 의 진짜 가족, 말티즈 화니예요. 아랫니가 살짝 나와 늘 혀끝을 쏙 내밀고 있고, 좀처럼 짖지 않는 순둥이예요. 태어날 때부터 뇌수두증이 있어 매일 약을 챙겨 먹지만, 올해로 {age}살 — 우리 곁에서 씩씩하게 잘 자라 주었어요. 앞으로도 오래오래, 건강하게 함께해요."
       },
       "art": "JProject-HQ/Characters/hwani/art/pose/bounce.jpg",
-      "games": ["hwani-block", "hwani-treasure-hunt", "hwani-sudoku"]
+      "games": ["2048", "hwani-block", "hwani-treasure-hunt", "hwani-sudoku"]
     },
     {
       "id": "nyamo",
