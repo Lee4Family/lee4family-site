@@ -42,7 +42,7 @@ async function buildArt() {
     const jobs = g.art.icon ? [["icon", g.art.icon, 256]] : [];
     for (const [lang, src] of Object.entries(g.art.feature || {})) jobs.push([`feature-${lang}`, src, 1024]);
     (g.art.shots || []).forEach((src, i) => jobs.push([`shot-${i + 1}`, src, 540]));
-    (g.art.shotsEn || []).forEach((src, i) => jobs.push([`shot-en-${i + 1}`, src, 540]));
+    for (const [lang, list] of Object.entries(g.art.phones || {})) list.forEach((src, i) => jobs.push([`phone-${lang}-${i + 1}`, src, 540]));
     for (const [name, rel, width] of jobs) {
       const src = path.join(ROOT, rel);
       if (!fs.existsSync(src)) { console.warn(`없음: ${rel}`); continue; }
@@ -78,7 +78,7 @@ async function buildArt() {
   await sharp(path.join(logo, "lee4family-symbol-cream_512.png")).resize(1200, 630, { fit: "contain", background: "#F2E9D6" }).png().toFile(path.join(SITE, "assets", "brand", "og.png"));
 }
 
-// 큰 칸 그림 — 넓은 그림 두 크기 + 폰용 자른 그림, 투명 로고, 가로 스크린샷, 무음 반복 영상
+// 카드(4:5) · 자세한 소개 그림 — 넓은 바탕 그림 두 크기 + 폰용 자른 그림, 가로 스크린샷, 무음 반복 영상
 async function buildWide(sharp, g, out) {
   const a = g.art;
   const src = (rel) => { const p = path.join(ROOT, rel); if (fs.existsSync(p)) return p; console.warn(`없음: ${rel}`); return ""; };
@@ -87,6 +87,8 @@ async function buildWide(sharp, g, out) {
     await img.webp({ quality }).toFile(dst);
     console.log(`${g.slug}/${name}.webp  ${(fs.statSync(dst).size / 1024).toFixed(0)} KB`);
   };
+  const face = a.card && src(a.card);
+  if (face) await save(sharp(face).resize({ width: 640, height: 800, fit: "cover", position: "centre" }), "card", 84);
   const hero = a.hero && src(a.hero);
   if (hero) {
     await save(sharp(hero).resize({ width: 2880 }), "hero");
@@ -94,8 +96,6 @@ async function buildWide(sharp, g, out) {
     const [left, top, width, height] = a.heroCrop;
     await save(sharp(hero).extract({ left, top, width, height }).resize({ width: 1080 }), "hero-s");
   }
-  const logo = a.logo && src(a.logo);
-  if (logo) await save(sharp(await sharp(logo).trim().toBuffer()).resize({ width: 900, withoutEnlargement: true }), "logo", 90);
   let i = 0;
   for (const rel of a.screens || []) { i += 1; const p = src(rel); if (p) await save(sharp(p).resize({ width: 1280 }), `screen-${i}`, 78); }
   const clip = a.clip && src(a.clip.src);
@@ -141,7 +141,7 @@ async function cutWhite(sharp, src) {
 }
 
 // ---------- 메인 페이지 (index.html 영어 · ko/index.html 한국어) ----------
-// 구성: 첫 화면 = 맨 앞 PC 게임 · 게임 아이콘 줄 · 게임마다 화면 전체 칸(PC → 모바일) · 퍼즐 묶음 · 캐릭터 · 스튜디오 · 소식 · 테스터 띠 · 바닥. 스타일 = assets/home.css
+// 구성: 첫 화면 = 카테고리 + 게임 카드 · 캐릭터 · 스튜디오 · 소식 · 테스터 띠 · 바닥, 카드를 누르면 자세한 소개(dialog). 스타일 = assets/home.css, 움직임 = assets/home.js
 // 정본: data/games.json(게임) · data/studio.json(캐릭터 · 소식)
 const studio = JSON.parse(fs.readFileSync(path.join(SITE, "data", "studio.json"), "utf8"));
 
@@ -163,6 +163,7 @@ const T = {
     testerSubject: (n) => `[Tester] ${n}`,
     testerBody: (n) => `Hi Lee4Family,\n\nI'd like to test ${n}.\nGoogle account (Android): \n\n`,
     characters: "Meet the characters", charactersSub: "Friendly faces you'll meet across our games.", appearsIn: "Appears in",
+    cats: { all: "All", pc: "PC", mobile: "Mobile", puzzle: "Puzzle" }, prev: "Previous game", next: "Next game", close: "Close", others: "More games",
     studio: "A small studio, made at home",
     studioText: "Lee4Family is a family-run game studio. We make small, warm games we would love to play ourselves — and every one is played by friends and testers before it ships.",
     stats: { live: "Out now", testing: "In testing & review", dev: "In development" },
@@ -193,6 +194,7 @@ const T = {
     soonLink: (s) => (s === "steam" ? "Steam 에서 찜하기" : `${STORES[s]} 에서 보기`),
     joinTest: "테스트 참여", privacy: "개인정보처리방침", guide: "플레이 안내",
     characters: "캐릭터 소개", charactersSub: "우리 게임 곳곳에서 만나는 친구들이에요.", appearsIn: "나오는 게임",
+    cats: { all: "전체", pc: "PC", mobile: "모바일", puzzle: "퍼즐" }, prev: "이전 게임", next: "다음 게임", close: "닫기", others: "다른 게임",
     studio: "집에서 만드는 작은 스튜디오",
     studioText: "Lee4Family 는 가족이 함께 꾸리는 게임 스튜디오예요. 우리가 하고 싶은 작고 따뜻한 게임을 만들고, 모든 게임은 출시 전에 지인과 테스터가 먼저 해 봐요.",
     stats: { live: "출시", testing: "테스트 · 심의 중", dev: "만드는 중" },
@@ -251,6 +253,8 @@ function action(g, t, pre) {
 const FONT_CSS = "https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css";
 const nameOf = (g, t) => g.name[t.lang] || g.name.en;
 const pitchOf = (g, t) => g.pitch[t.lang] || g.pitch.en;
+const genreOf = (g, t) => (g.about && (g.about.genre[t.lang] || g.about.genre.en)) || t.cats[groupKey(g)];
+const colorOf = (g) => g.color || { tone: "#3a2f4a", ground: "#f1eef3", dark: false };
 
 // "STOVE 출시 · Steam 곧 출시" — 스토어마다 상태가 다르면 하나씩
 const storeLine = (g, t) => [{ kind: (g.store && g.store.kind) || "play", status: g.status }, ...((g.store && g.store.also) || [])]
@@ -263,94 +267,81 @@ function links(g, t) {
   return out.length ? `<p class="links">${out.join("")}</p>` : "";
 }
 
-// 넓은 그림(hero) — 폰은 주인공만 자른 정사각 그림
-const wideArt = (g, pre, cls, eager) => `<picture class="${cls}">
-      <source media="(max-width: 700px)" srcset="${pre}assets/${g.slug}/hero-s.webp">
-      <img src="${pre}assets/${g.slug}/hero-m.webp" srcset="${pre}assets/${g.slug}/hero-m.webp 1920w, ${pre}assets/${g.slug}/hero.webp 2880w" sizes="130vw" alt="" width="2880" height="930"${eager ? ` fetchpriority="high"` : ` loading="lazy"`}>
-    </picture>`;
+const faceOf = (g) => (exists(`assets/${g.slug}/card.webp`) ? `assets/${g.slug}/card.webp` : `assets/${g.slug}/icon.webp`);
 
-const logoOr = (g, t, pre) => (exists(`assets/${g.slug}/logo.webp`)
-  ? `<h2 class="logo-title"><img src="${pre}assets/${g.slug}/logo.webp" alt="${esc(nameOf(g, t))}"></h2>`
-  : `<h2>${esc(nameOf(g, t))}</h2>`);
+// 카드 = 그림 + 이름 + 장르만. 누르면 주소가 #<slug> 로 바뀌고 자세한 소개(dialog)가 열린다
+const card = (g, t, pre) => `
+        <a class="card" href="#${g.slug}" data-cat="${groupKey(g)}" data-slug="${g.slug}" style="--tone:${colorOf(g).tone}">
+          <span class="face"><img src="${pre}${faceOf(g)}" alt="" width="640" height="800"></span>
+          <b>${esc(nameOf(g, t))}</b>
+          <small>${esc(genreOf(g, t))}${g.status === "live" ? "" : ` · ${t.status[g.status]}`}</small>
+        </a>`;
 
-const info = (g, t, pre) => `<div class="info">
-          <p class="where">${esc(g.platform)} · ${storeLine(g, t)}</p>
-          <p class="pitch">${esc(pitchOf(g, t))}</p>
-          <div class="actions">${action(g, t, pre)}${alsoActions(g, t)}</div>
-          ${links(g, t)}
-        </div>`;
-
-// 무음 반복 영상 + 가로 스크린샷
-function media(g, t, pre) {
-  const shots = (g.art.screens || []).map((_, i) => `assets/${g.slug}/screen-${i + 1}.webp`).filter(exists);
+// 자세한 소개 — 카드 그림이 그대로 커지며 이어진다(view transition). 그림 · 영상은 열 때 받는다
+function detail(g, t, pre, all) {
+  const i = all.indexOf(g);
+  const prev = all[(i + all.length - 1) % all.length], next = all[(i + 1) % all.length];
+  const c = colorOf(g);
+  const wide = exists(`assets/${g.slug}/hero.webp`);
+  const nums = [1, 2, 3, 4, 5, 6];
+  const screens = nums.map((n) => `assets/${g.slug}/screen-${n}.webp`).filter(exists);
+  const phones = nums.map((n) => `assets/${g.slug}/phone-${t.lang}-${n}.webp`).filter(exists);
   const clip = `assets/${g.slug}/clip.mp4`;
-  if (!shots.length) return "";
+  const points = ((g.about && g.about.points) || []).map((p) => p[t.lang] || p.en);
   return `
-    <div class="media${exists(clip) ? " has-clip" : ""}">
-      ${exists(clip) ? `<video src="${pre}${clip}" autoplay muted loop playsinline width="720" height="720" aria-label="${esc(nameOf(g, t))}"></video>` : ""}${shots.map((s) => `
-      <img src="${pre}${s}" alt="" width="1280" height="720" loading="lazy">`).join("")}
-    </div>`;
-}
-
-// 퍼즐이 아닌 게임 = 화면 전체 칸. hero 그림이 있으면 넓은 그림, 없으면 피처 그림 + 폰 화면
-function panel(g, t, pre) {
-  if (exists(`assets/${g.slug}/hero.webp`)) return `
-  <section class="panel wide" id="${g.slug}">
-    ${wideArt(g, pre, "wide-art", false)}
-    <div class="wrap title-row">${logoOr(g, t, pre)}
-        ${info(g, t, pre)}
-    </div>${media(g, t, pre)}
-  </section>`;
-  // 글이 들어간 폰 화면 — 영어판은 영어 그림만(없으면 안 보인다)
-  const en = t.lang === "en";
-  const phones = ((en ? g.art.shotsEn : g.art.shots) || []).map((_, i) => `assets/${g.slug}/shot-${en ? "en-" : ""}${i + 1}.webp`).filter(exists);
-  return `
-  <section class="panel phone" id="${g.slug}">
-    <div class="wrap phone-grid">
-      <img class="key" src="${pre}${featOf(g, t.lang)}" alt="" width="1024" height="500" loading="lazy">
-      <div>${logoOr(g, t, pre)}
-        ${info(g, t, pre)}
+  <dialog class="detail${c.dark ? " dark" : ""}" data-slug="${g.slug}" aria-label="${esc(nameOf(g, t))}" style="--ground:${c.ground};--tone:${c.tone}">
+    <div class="bar">
+      <a class="step" href="#${prev.slug}" data-step="-1" aria-label="${t.prev}: ${esc(nameOf(prev, t))}"><i aria-hidden="true">←</i><span>${esc(nameOf(prev, t))}</span></a>
+      <a class="step" href="#${next.slug}" data-step="1" aria-label="${t.next}: ${esc(nameOf(next, t))}"><span>${esc(nameOf(next, t))}</span><i aria-hidden="true">→</i></a>
+      <button class="close" type="button" aria-label="${t.close}"><i aria-hidden="true">✕</i></button>
+    </div>${wide ? `
+    <picture class="backdrop">
+      <source media="(max-width: 700px)" srcset="${pre}assets/${g.slug}/hero-s.webp">
+      <img src="${pre}assets/${g.slug}/hero-m.webp" srcset="${pre}assets/${g.slug}/hero-m.webp 1920w, ${pre}assets/${g.slug}/hero.webp 2880w" sizes="130vw" alt="" loading="lazy">
+    </picture>` : ""}
+    <div class="wrap top">
+      <div class="face"><img src="${pre}${faceOf(g)}" alt="" width="640" height="800" loading="lazy"></div>
+      <div class="info">
+        <p class="where">${esc(genreOf(g, t))} · ${esc(g.platform)}</p>
+        <h2>${esc(nameOf(g, t))}</h2>
+        <p class="pitch">${esc(pitchOf(g, t))}</p>
+        <div class="actions">${action(g, t, pre)}${alsoActions(g, t)}</div>
+        <p class="state">${storeLine(g, t)}</p>
       </div>
-    </div>${phones.length ? `
-    <div class="wrap phones">${phones.map((s) => `<img src="${pre}${s}" alt="" width="540" height="960" loading="lazy">`).join("")}</div>` : ""}
-  </section>`;
+    </div>
+    <div class="wrap">
+      <ul class="points">${points.map(([h, p]) => `
+        <li><h3>${esc(h)}</h3><p>${esc(p)}</p></li>`).join("")}
+      </ul>${screens.length ? `
+      <div class="screens">${exists(clip) ? `
+        <video src="${pre}${clip}" muted loop playsinline preload="none" width="720" height="720" aria-label="${esc(nameOf(g, t))}"></video>` : ""}${screens.map((s) => `
+        <img src="${pre}${s}" alt="" width="1280" height="720" loading="lazy">`).join("")}
+      </div>` : ""}${phones.length ? `
+      <div class="phones">${phones.map((s) => `
+        <img src="${pre}${s}" alt="" width="540" height="960" loading="lazy">`).join("")}
+      </div>` : ""}${!screens.length && !phones.length && !wide && featOf(g, t.lang) ? `
+      <img class="feature" src="${pre}${featOf(g, t.lang)}" alt="" width="1024" height="500" loading="lazy">` : ""}
+      ${links(g, t)}
+    </div>
+    <nav class="others" aria-label="${t.others}">
+      <div class="wrap">
+        <p>${t.others}</p>
+        <div>${all.map((o) => `<a href="#${o.slug}"${o === g ? ` aria-current="true"` : ""} title="${esc(nameOf(o, t))}"><img src="${pre}assets/${o.slug}/icon.webp" alt="${esc(nameOf(o, t))}" width="256" height="256" loading="lazy"></a>`).join("")}</div>
+      </div>
+    </nav>
+  </dialog>`;
 }
-
-// 퍼즐 줄 나누기 — 마지막 줄에 한 칸만 남지 않게 3칸 · 4칸 줄로 (7 → 3 + 4)
-function spans(n) {
-  const rows = [];
-  let left = n;
-  while (left > 0) {
-    const take = left === 4 ? 4 : left === 5 || left === 2 ? 2 : left % 3 === 0 || left < 3 ? Math.min(3, left) : left % 3 === 1 ? 3 : 4;
-    rows.push(take); left -= take;
-  }
-  return rows.flatMap((r) => Array(r).fill(12 / r));
-}
-
-const puzzle = (g, t, pre, span) => `
-        <article class="puzzle s${span}" id="${g.slug}">
-          <img src="${pre}${featOf(g, t.lang)}" alt="" width="1024" height="500" loading="lazy">
-          <h3>${esc(nameOf(g, t))}${g.status === "live" ? "" : ` <span>${t.status[g.status]}</span>`}</h3>
-          <p>${esc(pitchOf(g, t))}</p>
-          <div class="actions">${action(g, t, pre)}</div>
-          ${links(g, t)}
-        </article>`;
 
 function page(t, pre, selfUrl, otherHref) {
   const lang = t.lang;
   const order = { live: 0, soon: 1, testing: 2, dev: 3 };
   const sorted = [...games].sort((a, b) => GROUPS.indexOf(groupKey(a)) - GROUPS.indexOf(groupKey(b)) || order[a.status] - order[b.status]);
-  const big = sorted.filter((g) => groupKey(g) !== "puzzle");
-  const puzzles = sorted.filter((g) => groupKey(g) === "puzzle");
-  const top = big.find((g) => exists(`assets/${g.slug}/hero.webp`)); // 첫 화면 = 맨 앞 PC 게임
   const count = (s) => games.filter((g) => s.includes(g.status)).length;
   const news = studio.news.slice(0, 4);
   const gName = (slug) => nameOf(bySlug[slug], t);
   const nav = Object.entries(t.nav).map(([k, v]) => `<a href="#${k}">${v}</a>`).join("");
-  const span = spans(puzzles.length);
-
-  const lineup = sorted.filter((g) => exists(`assets/${g.slug}/icon.webp`)).map((g) => `
-        <a href="#${g.slug}"><img src="${pre}assets/${g.slug}/icon.webp" alt="" width="256" height="256" loading="lazy"><span>${esc(nameOf(g, t))}</span></a>`).join("");
+  const cats = ["all", ...GROUPS.filter((k) => sorted.some((g) => groupKey(g) === k))];
+  const inCat = (k) => sorted.filter((g) => k === "all" || groupKey(g) === k).length;
 
   const chars = studio.characters.map((c) => `
     <article class="char ${c.id}">
@@ -380,7 +371,7 @@ function page(t, pre, selfUrl, otherHref) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${t.title}</title>
 <meta name="description" content="${esc(t.desc)}">
-<meta name="theme-color" content="#100d17">
+<meta name="theme-color" content="#17121f">
 <link rel="canonical" href="${selfUrl}">
 <link rel="alternate" hreflang="en" href="${DOMAIN}">
 <link rel="alternate" hreflang="ko" href="${DOMAIN}ko/">
@@ -404,27 +395,17 @@ function page(t, pre, selfUrl, otherHref) {
   </header>
 
   <main>
-  <section class="panel top" id="${top.slug}">
-    ${wideArt(top, pre, "top-art", true)}
-    <div class="wrap top-text">
-      <h1>${t.hero}</h1>
-      <p>${t.heroSub}</p>
-    </div>
-    <div class="wrap title-row">${logoOr(top, t, pre)}
-        ${info(top, t, pre)}
-    </div>${media(top, t, pre)}
-  </section>
-
-  <nav class="lineup" id="games" aria-label="${t.games}">
-    <div class="wrap">${lineup}
-    </div>
-  </nav>
-${big.filter((g) => g !== top).map((g) => panel(g, t, pre)).join("\n")}
-
-  <section class="puzzles" id="games-puzzle">
+  <section class="shelf" id="games">
     <div class="wrap">
-      <div class="head"><h2>${t.groups.puzzle[0]}</h2><p>${t.groups.puzzle[1]}</p></div>
-      <div class="puzzle-grid">${puzzles.map((g, i) => puzzle(g, t, pre, span[i])).join("")}
+      <div class="intro">
+        <h1>${t.hero.replace("<br>", " ")}</h1>
+        <p>${t.heroSub}</p>
+      </div>
+      <div class="cats" role="group" aria-label="${t.games}">${cats.map((k) => `
+        <button type="button" data-cat="${k}" aria-pressed="${k === "all"}">${t.cats[k]} <span>${inCat(k)}</span></button>`).join("")}
+      </div>
+      <div class="cards">${GROUPS.map((k) => `
+        <div class="tile" data-tile="${k}" hidden><h2>${t.groups[k][0]}</h2><p>${t.groups[k][1]}</p></div>`).join("")}${sorted.map((g) => card(g, t, pre)).join("")}
       </div>
     </div>
   </section>
@@ -469,7 +450,6 @@ ${big.filter((g) => g !== top).map((g) => panel(g, t, pre)).join("\n")}
         <img src="${pre}assets/brand/lee4family-horizontal-dark.svg" alt="Lee4Family" width="170" height="40">
         <p>${t.desc}</p>
       </div>
-      <div>${sorted.filter((g) => g.status !== "dev").map((g) => `<a href="#${g.slug}">${esc(nameOf(g, t))}</a>`).join("")}</div>
       <div>
         <a href="mailto:${SUPPORT}">${SUPPORT}</a>
         <a href="${POLICY_BASE}">${t.policies}</a>
@@ -478,17 +458,8 @@ ${big.filter((g) => g !== top).map((g) => panel(g, t, pre)).join("\n")}
       <p class="copy">© ${new Date().getFullYear()} Lee4Family</p>
     </div>
   </footer>
-<script>
-{
-  document.querySelectorAll("[data-born]").forEach((e) => { e.textContent = new Date().getFullYear() - Number(e.dataset.born); });
-  const bar = document.querySelector(".nav");
-  const mark = () => bar.classList.toggle("solid", scrollY > 40);
-  addEventListener("scroll", mark, { passive: true });
-  mark();
-  // 움직임을 줄여 달라는 기기에서는 영상을 멈추고 재생 단추를 보인다
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll("video").forEach((v) => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
-}
-</script>
+${sorted.map((g) => detail(g, t, pre, sorted)).join("")}
+<script src="${pre}assets/home.js"></script>
 </body>
 </html>
 `;

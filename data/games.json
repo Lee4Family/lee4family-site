@@ -1,5 +1,5 @@
 {
-  "_note": "Lee4Family 게임 목록 — 이 파일이 사이트의 정본. 고친 뒤 `node tools/build.js`. store.kind: play · stove · steam (live 면 store.url 링크). store.also = 다른 스토어 목록 [{ kind, url, status }] — 스토어마다 상태가 다를 때(예: STOVE 출시 + Steam 출시 예정), 버튼이 하나씩 더 붙는다. store.play · store.appstore = 앱 교차 홍보 목록(루트 games.json)에 실을 스토어 링크 — play 는 비우면 package 로 만든다, appstore 는 iOS 출시 때 적는다. 루트 games.json 에는 live 게임만 실린다. status: live(스토어 링크) · soon(심의 중) · testing(비공개 테스트 — 테스터 모집 메일) · dev(개발 중). art 경로는 프로젝트 루트(이 저장소의 부모 폴더) 기준 — build.js 가 assets/ 로 줄여 복사한다. genre = 묶음 — \"puzzle\" 이면 메인 페이지 맨 아래 \"퍼즐 게임\"에, 아니면 platform 으로 \"PC 게임\" · \"모바일 게임\"(사용자 2026-12-05 — 퍼즐이 앞에 있으면 양산형 퍼즐 스튜디오처럼 보인다). rating = 콘텐츠 등급의 최소 나이 — **보통 게임은 적지 않는다(= 전체이용가 3)**, 전체이용가보다 높은 게임만 적는다(예: legion-hand 10 = Play US \"Everyone 10+ · Fantasy Violence\", 2026-11-14 — 한국은 전체이용가). 앱은 자기 등급(키트 MoreGamesMaxRating, 기본 3)보다 높은 게임을 안 보인다(Play 광고 정책: 홍보 게임 등급이 앱 등급에 맞아야). 타깃 연령(13세 이상)과는 다른 값. art.hero = 게임 칸 전체 폭 그림(3840x1240, heroCrop = 폰용으로 자를 [x,y,w,h]) · art.logo = 투명 로고 · art.screens = 가로 스크린샷 · art.clip = 무음 반복 영상(ffmpeg 로 자른다) — 퍼즐이 아닌 게임의 큰 칸이 쓴다.",
+  "_note": "Lee4Family 게임 목록 — 이 파일이 사이트의 정본. 고친 뒤 `node tools/build.js`. store.kind: play · stove · steam (live 면 store.url 링크). store.also = 다른 스토어 목록 [{ kind, url, status }] — 스토어마다 상태가 다를 때(예: STOVE 출시 + Steam 출시 예정), 버튼이 하나씩 더 붙는다. store.play · store.appstore = 앱 교차 홍보 목록(루트 games.json)에 실을 스토어 링크 — play 는 비우면 package 로 만든다, appstore 는 iOS 출시 때 적는다. 루트 games.json 에는 live 게임만 실린다. status: live(스토어 링크) · soon(심의 중) · testing(비공개 테스트 — 테스터 모집 메일) · dev(개발 중). art 경로는 프로젝트 루트(이 저장소의 부모 폴더) 기준 — build.js 가 assets/ 로 줄여 복사한다. genre = 묶음 — \"puzzle\" 이면 메인 페이지 맨 아래 \"퍼즐 게임\"에, 아니면 platform 으로 \"PC 게임\" · \"모바일 게임\"(사용자 2026-12-05 — 퍼즐이 앞에 있으면 양산형 퍼즐 스튜디오처럼 보인다). rating = 콘텐츠 등급의 최소 나이 — **보통 게임은 적지 않는다(= 전체이용가 3)**, 전체이용가보다 높은 게임만 적는다(예: legion-hand 10 = Play US \"Everyone 10+ · Fantasy Violence\", 2026-11-14 — 한국은 전체이용가). 앱은 자기 등급(키트 MoreGamesMaxRating, 기본 3)보다 높은 게임을 안 보인다(Play 광고 정책: 홍보 게임 등급이 앱 등급에 맞아야). 타깃 연령(13세 이상)과는 다른 값. 메인 페이지 카드 = art.card(4:5 로 자른다) · name · about.genre. 누르면 열리는 소개 = pitch · about.points(제목 · 설명 — 스토어 소개 글에 있는 사실만, 바뀌는 콘텐츠 숫자는 쓰지 않는다) · art.phones(언어별 폰 화면) · art.screens(가로) · art.clip(무음 반복 영상, ffmpeg) · art.hero(넓은 바탕 그림, heroCrop = 폰용 [x,y,w,h]). color = tone(진열장 바탕 · 어둡게) · ground(소개 바탕) · dark(소개 글이 흰색). art.shots 는 test/ 출시 안내 페이지용.",
   "games": [
     {
       "slug": "2048",
@@ -20,6 +20,21 @@
         "feature": {
           "en": "JProject02/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject02/Art/Store/out/ko/feature_1024x500.png"
+        },
+        "card": "JProject02/Art/Store/out/en/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject02/Art/Store/out/ko/phone_01.png",
+            "JProject02/Art/Store/out/ko/phone_02.png",
+            "JProject02/Art/Store/out/ko/phone_03.png",
+            "JProject02/Art/Store/out/ko/phone_04.png"
+          ],
+          "en": [
+            "JProject02/Art/Store/out/en/phone_01.png",
+            "JProject02/Art/Store/out/en/phone_02.png",
+            "JProject02/Art/Store/out/en/phone_03.png",
+            "JProject02/Art/Store/out/en/phone_04.png"
+          ]
         }
       },
       "links": {
@@ -27,6 +42,49 @@
       },
       "store": {
         "kind": "play"
+      },
+      "color": {
+        "tone": "#7a4a1c",
+        "ground": "#ffe2b8",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "숫자 퍼즐",
+          "en": "Number puzzle"
+        },
+        "points": [
+          {
+            "ko": [
+              "밀면 합쳐져요",
+              "같은 숫자 둘이 만나면 하나로. 2048 을 만든 뒤에도 계속할 수 있어요."
+            ],
+            "en": [
+              "Slide and merge",
+              "Two tiles with the same number become one. Make 2048, then keep going."
+            ]
+          },
+          {
+            "ko": [
+              "자라는 화니",
+              "숫자 하나하나가 화니의 한 시절. 새 단계에 닿을 때마다 화니가 깡충 뛰며 반겨요."
+            ],
+            "en": [
+              "Watch Hwani grow",
+              "Every number is a stage of Hwani's life, and each new stage earns a happy hop."
+            ]
+          },
+          {
+            "ko": [
+              "성장 앨범",
+              "신생아부터 히어로까지 화니의 모습을 앨범에 모아요. 새 게임을 시작해도 남아요."
+            ],
+            "en": [
+              "Growth Album",
+              "Collect Hwani's life from newborn to hero. The album stays when you start again."
+            ]
+          }
+        ]
       }
     },
     {
@@ -64,7 +122,6 @@
           1240,
           1240
         ],
-        "logo": "JProject03/Docs/Release/Store/library_logo.png",
         "screens": [
           "JProject03/Docs/Release/Store/Stove_Screens/01.png",
           "JProject03/Docs/Release/Store/Stove_Screens/05.png",
@@ -75,9 +132,53 @@
           "src": "JProject-HQ/Stores/Social/FloorZero/tower-day01/_work/source.mp4",
           "dur": 6.4,
           "crop": "1080:1080:0:430"
-        }
+        },
+        "card": "JProject03/Docs/Release/Store/vertical.png"
       },
-      "links": {}
+      "links": {},
+      "color": {
+        "tone": "#2b1d4d",
+        "ground": "#100d17",
+        "dark": true
+      },
+      "about": {
+        "genre": {
+          "ko": "액션 로그라이트",
+          "en": "Action roguelite"
+        },
+        "points": [
+          {
+            "ko": [
+              "게이트와 탑",
+              "브레이크가 일어나기 전에 게이트를 닫고, 보스들이 기다리는 탑을 정상까지 오르세요."
+            ],
+            "en": [
+              "Gates and the Tower",
+              "Close each Gate before it breaks, then climb a Tower guarded by bosses all the way up."
+            ]
+          },
+          {
+            "ko": [
+              "판마다 새로 짜는 빌드",
+              "평타는 알아서 나가요. 움직임과 회피에 집중하면서 평타 · 시그니처 · 궁을 바꾸는 스킬 카드를 고르세요."
+            ],
+            "en": [
+              "A new build every run",
+              "Basic attacks fire on their own. Focus on moving and dodging while you pick cards that reshape your skills."
+            ]
+          },
+          {
+            "ko": [
+              "서로 다른 헌터들",
+              "무리로 뛰어드는 태오, 눈보라를 까는 설아, 부메랑의 누리, 꿰뚫고 달리는 시우. 할수록 그 헌터의 숙련이 올라요."
+            ],
+            "en": [
+              "Hunters who play differently",
+              "Leap into the crowd, freeze the field, bounce a boomerang or dash straight through. Each Hunter's mastery grows as you play."
+            ]
+          }
+        ]
+      }
     },
     {
       "slug": "legion-hand",
@@ -105,12 +206,21 @@
           "JProject04-Card/Art/Store/out/phone_05.png",
           "JProject04-Card/Art/Store/out/phone_07.png"
         ],
-        "shotsEn": [
-          "JProject04-Card/Art/Store/out_en/phone_01.png",
-          "JProject04-Card/Art/Store/out_en/phone_03.png",
-          "JProject04-Card/Art/Store/out_en/phone_05.png",
-          "JProject04-Card/Art/Store/out_en/phone_07.png"
-        ]
+        "card": "JProject04-Card/Art/Store/out/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject04-Card/Art/Store/out/phone_01.png",
+            "JProject04-Card/Art/Store/out/phone_03.png",
+            "JProject04-Card/Art/Store/out/phone_05.png",
+            "JProject04-Card/Art/Store/out/phone_07.png"
+          ],
+          "en": [
+            "JProject04-Card/Art/Store/out_en/phone_01.png",
+            "JProject04-Card/Art/Store/out_en/phone_03.png",
+            "JProject04-Card/Art/Store/out_en/phone_05.png",
+            "JProject04-Card/Art/Store/out_en/phone_07.png"
+          ]
+        }
       },
       "launch": {
         "since": "2026-11-14",
@@ -127,6 +237,49 @@
       },
       "store": {
         "kind": "play"
+      },
+      "color": {
+        "tone": "#6b2f10",
+        "ground": "#f3b840",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "카드 로그라이크",
+          "en": "Card roguelike"
+        },
+        "points": [
+          {
+            "ko": [
+              "포커 족보로 출진",
+              "불 · 물 · 바람 · 땅 카드로 원 페어부터 플러시까지 족보를 만들어 공격해요."
+            ],
+            "en": [
+              "Attack with poker hands",
+              "Build hands from a pair to a flush with Fire, Water, Wind and Earth cards."
+            ]
+          },
+          {
+            "ko": [
+              "크리처 군단",
+              "늘 켜진 능력과 스킬을 가진 크리처를 모아요. 배치와 조합에 따라 같은 덱도 다른 군단이 됩니다."
+            ],
+            "en": [
+              "A legion of creatures",
+              "Gather creatures with always-on abilities and skills. The same deck becomes a different legion with every party."
+            ]
+          },
+          {
+            "ko": [
+              "미리 보이는 수문장",
+              "수문장은 스킬을 먼저 공개해요. 상대를 보고 파티와 덱을 준비하세요."
+            ],
+            "en": [
+              "Gatekeepers show their hand",
+              "Gatekeepers reveal their skills before the fight, so you can prepare your party and deck."
+            ]
+          }
+        ]
       }
     },
     {
@@ -148,6 +301,21 @@
         "feature": {
           "en": "JProject08-MukbangCat/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject08-MukbangCat/Art/Store/out/ko/feature_1024x500.png"
+        },
+        "card": "JProject08-MukbangCat/Art/Store/out/en/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject08-MukbangCat/Art/Store/out/ko/phone_01.png",
+            "JProject08-MukbangCat/Art/Store/out/ko/phone_02.png",
+            "JProject08-MukbangCat/Art/Store/out/ko/phone_03.png",
+            "JProject08-MukbangCat/Art/Store/out/ko/phone_04.png"
+          ],
+          "en": [
+            "JProject08-MukbangCat/Art/Store/out/en/phone_01.png",
+            "JProject08-MukbangCat/Art/Store/out/en/phone_02.png",
+            "JProject08-MukbangCat/Art/Store/out/en/phone_03.png",
+            "JProject08-MukbangCat/Art/Store/out/en/phone_04.png"
+          ]
         }
       },
       "links": {
@@ -155,6 +323,49 @@
       },
       "store": {
         "kind": "play"
+      },
+      "color": {
+        "tone": "#8a3d33",
+        "ground": "#ffd9c9",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "정렬 퍼즐",
+          "en": "Sorting puzzle"
+        },
+        "points": [
+          {
+            "ko": [
+              "같은 음식끼리",
+              "맨 위 접시를 옮겨 같은 음식 네 접시를 모으면 냐모의 식탁으로 나가요."
+            ],
+            "en": [
+              "Four of a kind",
+              "Move the top dish and stack four of the same food to serve Nyamo."
+            ]
+          },
+          {
+            "ko": [
+              "반응하는 생방송",
+              "냐모가 우물우물 씹고 하트를 날려요. 깰수록 구독자가 늘어납니다."
+            ],
+            "en": [
+              "A stream that reacts",
+              "Nyamo chews, cheers and sends hearts, and every clear brings new subscribers."
+            ]
+          },
+          {
+            "ko": [
+              "오늘의 시청자 신청",
+              "매일 새 퍼즐 하나. 시간 제한도 게임 오버도 없어요."
+            ],
+            "en": [
+              "Daily Viewer Request",
+              "A new puzzle every day, with no timer and no game over."
+            ]
+          }
+        ]
       }
     },
     {
@@ -176,13 +387,57 @@
         "feature": {
           "en": "JProject05-RollTheBall/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject05-RollTheBall/Art/Store/out/ko/feature_1024x500.png"
-        }
+        },
+        "card": "JProject05-RollTheBall/Art/Store/src/icon.png"
       },
       "links": {
         "privacy": "lumen-path/"
       },
       "store": {
         "kind": "play"
+      },
+      "color": {
+        "tone": "#5c4c28",
+        "ground": "#f0ead9",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "슬라이드 퍼즐",
+          "en": "Sliding puzzle"
+        },
+        "points": [
+          {
+            "ko": [
+              "규칙은 하나",
+              "타일은 바로 옆 빈 칸으로만 미끄러져요. 길이 이어지면 빛이 흘러갑니다."
+            ],
+            "en": [
+              "One simple rule",
+              "A tile only slides into the empty space next to it. Connect the path and the light flows."
+            ]
+          },
+          {
+            "ko": [
+              "늘어나는 장치",
+              "고정 타일, 회전 타일, 갈라지는 빛, 두 개의 해가 차례로 나와요."
+            ],
+            "en": [
+              "New twists along the way",
+              "Fixed tiles, rotors, split light and two suns arrive one after another."
+            ]
+          },
+          {
+            "ko": [
+              "별 세 개에 도전",
+              "최소 이동 수 안에 풀면 별 세 개. 막히면 힌트가 다음 한 수를 보여 줘요."
+            ],
+            "en": [
+              "Go for three stars",
+              "Solve it in the fewest moves for three stars. Stuck? A hint shows the next move."
+            ]
+          }
+        ]
       }
     },
     {
@@ -204,6 +459,21 @@
         "feature": {
           "en": "JProject10-BlockPlace/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject10-BlockPlace/Art/Store/out/ko/feature_1024x500.png"
+        },
+        "card": "JProject10-BlockPlace/Art/Store/out/en/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject10-BlockPlace/Art/Store/out/ko/phone_01.png",
+            "JProject10-BlockPlace/Art/Store/out/ko/phone_02.png",
+            "JProject10-BlockPlace/Art/Store/out/ko/phone_03.png",
+            "JProject10-BlockPlace/Art/Store/out/ko/phone_04.png"
+          ],
+          "en": [
+            "JProject10-BlockPlace/Art/Store/out/en/phone_01.png",
+            "JProject10-BlockPlace/Art/Store/out/en/phone_02.png",
+            "JProject10-BlockPlace/Art/Store/out/en/phone_03.png",
+            "JProject10-BlockPlace/Art/Store/out/en/phone_04.png"
+          ]
         }
       },
       "links": {
@@ -222,6 +492,49 @@
             "광고가 너무 자주 나와서 귀찮지 않은지"
           ]
         }
+      },
+      "color": {
+        "tone": "#27345c",
+        "ground": "#ffdccb",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "블록 퍼즐",
+          "en": "Block puzzle"
+        },
+        "points": [
+          {
+            "ko": [
+              "놓을 곳만 고르세요",
+              "시간 제한도 회전도 없어요. 조각 세 개를 어디에, 어떤 순서로 놓을지만 정하면 돼요."
+            ],
+            "en": [
+              "Just choose where",
+              "No timers and no rotation. Decide where three pieces go, and in which order."
+            ]
+          },
+          {
+            "ko": [
+              "화니의 소원",
+              "블록은 모두 화니가 좋아하는 장난감. 화니가 원하는 장난감을 지워 소원을 들어주세요."
+            ],
+            "en": [
+              "Hwani's wishes",
+              "Every block is one of Hwani's favorite toys. Clear the one Hwani asks for."
+            ]
+          },
+          {
+            "ko": [
+              "시원하게 터지는 순간",
+              "두 줄을 한 번에, 콤보를 이어서, 판을 깨끗이. 화니가 함께 뛰고 돌아요."
+            ],
+            "en": [
+              "Big moments",
+              "Clear two lines at once, keep a combo going or wipe the board. Hwani cheers along."
+            ]
+          }
+        ]
       }
     },
     {
@@ -243,6 +556,21 @@
         "feature": {
           "en": "JProject11-StarBattle/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject11-StarBattle/Art/Store/out/ko/feature_1024x500.png"
+        },
+        "card": "JProject11-StarBattle/Art/Store/out/en/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject11-StarBattle/Art/Store/out/ko/phone_01.png",
+            "JProject11-StarBattle/Art/Store/out/ko/phone_02.png",
+            "JProject11-StarBattle/Art/Store/out/ko/phone_03.png",
+            "JProject11-StarBattle/Art/Store/out/ko/phone_04.png"
+          ],
+          "en": [
+            "JProject11-StarBattle/Art/Store/out/en/phone_01.png",
+            "JProject11-StarBattle/Art/Store/out/en/phone_02.png",
+            "JProject11-StarBattle/Art/Store/out/en/phone_03.png",
+            "JProject11-StarBattle/Art/Store/out/en/phone_04.png"
+          ]
         }
       },
       "links": {
@@ -261,6 +589,49 @@
             "막혔을 때 힌트 설명이 도움이 되는지"
           ]
         }
+      },
+      "color": {
+        "tone": "#85412f",
+        "ground": "#ffdac6",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "논리 퍼즐",
+          "en": "Logic puzzle"
+        },
+        "points": [
+          {
+            "ko": [
+              "찍기는 없어요",
+              "모든 판은 답이 하나뿐이고 추리만으로 풀려요. 다음 한 수는 반드시 어딘가에 있어요."
+            ],
+            "en": [
+              "No guessing, ever",
+              "Every puzzle has exactly one answer and a path of pure reasoning to it."
+            ]
+          },
+          {
+            "ko": [
+              "집 탐험",
+              "거실 러그에서 침실, 부엌, 마당, 공원까지. 장난감을 찾아 보물 상자를 채워요."
+            ],
+            "en": [
+              "Explore the house",
+              "From the living room rug to the park lawn, find toys and fill the treasure chest."
+            ]
+          },
+          {
+            "ko": [
+              "가족 대회",
+              "폰 하나를 돌려 가며 같은 판을 풀고, 가장 빨리 푼 사람이 이겨요."
+            ],
+            "en": [
+              "Family Contest",
+              "Pass one phone around on the same board. The fastest solver wins."
+            ]
+          }
+        ]
       }
     },
     {
@@ -282,6 +653,21 @@
         "feature": {
           "en": "JProject14-Sudoku/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject14-Sudoku/Art/Store/out/ko/feature_1024x500.png"
+        },
+        "card": "JProject14-Sudoku/Art/Store/out/en/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject14-Sudoku/Art/Store/out/ko/phone_01.png",
+            "JProject14-Sudoku/Art/Store/out/ko/phone_02.png",
+            "JProject14-Sudoku/Art/Store/out/ko/phone_03.png",
+            "JProject14-Sudoku/Art/Store/out/ko/phone_04.png"
+          ],
+          "en": [
+            "JProject14-Sudoku/Art/Store/out/en/phone_01.png",
+            "JProject14-Sudoku/Art/Store/out/en/phone_02.png",
+            "JProject14-Sudoku/Art/Store/out/en/phone_03.png",
+            "JProject14-Sudoku/Art/Store/out/en/phone_04.png"
+          ]
         }
       },
       "links": {
@@ -300,6 +686,49 @@
             "광고가 너무 자주 나오지 않는지"
           ]
         }
+      },
+      "color": {
+        "tone": "#6a5320",
+        "ground": "#ffedc4",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "스도쿠",
+          "en": "Sudoku"
+        },
+        "points": [
+          {
+            "ko": [
+              "추리만으로",
+              "모든 판이 찍지 않고 풀려요. 단계는 운이 아니라 필요한 기법으로 매겼어요."
+            ],
+            "en": [
+              "Solved by logic alone",
+              "No puzzle needs a guess. Levels are graded by the techniques they call for."
+            ]
+          },
+          {
+            "ko": [
+              "배우는 힌트",
+              "어디를 볼지, 어떤 기법인지, 왜 그런지 차례로 알려 줘요."
+            ],
+            "en": [
+              "Hints that teach",
+              "Where to look, which technique, and why, one step at a time."
+            ]
+          },
+          {
+            "ko": [
+              "가족 모두 같은 판",
+              "매일 모두에게 같은 새 판 하나. 시간을 복사해 가족 채팅에서 겨뤄 보세요."
+            ],
+            "en": [
+              "A daily puzzle for the family",
+              "One new board a day, the same for everyone. Share your time in the family chat."
+            ]
+          }
+        ]
       }
     },
     {
@@ -321,6 +750,21 @@
         "feature": {
           "en": "JProject06-Coloring/Art/Store/out/en/feature_1024x500.png",
           "ko": "JProject06-Coloring/Art/Store/out/ko/feature_1024x500.png"
+        },
+        "card": "JProject06-Coloring/Art/Store/out/en/icon_512.png",
+        "phones": {
+          "ko": [
+            "JProject06-Coloring/Art/Store/out/ko/phone_01.png",
+            "JProject06-Coloring/Art/Store/out/ko/phone_02.png",
+            "JProject06-Coloring/Art/Store/out/ko/phone_03.png",
+            "JProject06-Coloring/Art/Store/out/ko/phone_04.png"
+          ],
+          "en": [
+            "JProject06-Coloring/Art/Store/out/en/phone_01.png",
+            "JProject06-Coloring/Art/Store/out/en/phone_02.png",
+            "JProject06-Coloring/Art/Store/out/en/phone_03.png",
+            "JProject06-Coloring/Art/Store/out/en/phone_04.png"
+          ]
         }
       },
       "links": {
@@ -328,6 +772,49 @@
       },
       "store": {
         "kind": "play"
+      },
+      "color": {
+        "tone": "#4b5563",
+        "ground": "#e6e3dc",
+        "dark": false
+      },
+      "about": {
+        "genre": {
+          "ko": "3D 컬러링",
+          "en": "3D coloring"
+        },
+        "points": [
+          {
+            "ko": [
+              "번호대로 톡톡",
+              "색을 고르고 같은 번호의 큐브를 칠해요. 돌려 보고 확대하며 내 속도대로."
+            ],
+            "en": [
+              "Tap by number",
+              "Pick a color and tap the matching cubes. Turn it, zoom in, take your time."
+            ]
+          },
+          {
+            "ko": [
+              "하얀 피규어가 살아나요",
+              "토끼, 펭귄, 코기, 마카롱, 선인장이 색을 입습니다."
+            ],
+            "en": [
+              "White figurines come alive",
+              "Color in a bunny, a penguin, a corgi, macarons and a cactus."
+            ]
+          },
+          {
+            "ko": [
+              "진열장 채우기",
+              "완성한 피규어는 이름표와 함께 진열장에 서요."
+            ],
+            "en": [
+              "Fill your shelf",
+              "Finished figurines stand on your shelf with a name plate."
+            ]
+          }
+        ]
       }
     },
     {
@@ -357,9 +844,52 @@
           1240,
           1240
         ],
-        "logo": "JProject07-FigureKeep/Docs/Release/Store/library_logo.png"
+        "card": "JProject07-FigureKeep/Docs/Release/Store/vertical.png"
       },
-      "links": {}
+      "links": {},
+      "color": {
+        "tone": "#43301a",
+        "ground": "#15100d",
+        "dark": true
+      },
+      "about": {
+        "genre": {
+          "ko": "로그라이크 덱빌더",
+          "en": "Roguelike deckbuilder"
+        },
+        "points": [
+          {
+            "ko": [
+              "줄이 대상을 정해요",
+              "적마다 자기 줄이 있어요. 피규어를 어느 줄에 놓느냐가 누구를 칠지를 정합니다."
+            ],
+            "en": [
+              "The lane is the target",
+              "Every enemy has its own lane. Where you place a figure decides who gets hit."
+            ]
+          },
+          {
+            "ko": [
+              "순서가 힘이 돼요",
+              "빛은 줄 맨 뒤에서 앞으로 흘러요. 더하고 곱하는 순서에 따라 같은 카드도 결과가 달라집니다."
+            ],
+            "en": [
+              "The order is the power",
+              "Light flows from the back of the lane to the front, so adding before multiplying changes everything."
+            ]
+          },
+          {
+            "ko": [
+              "탁자 위의 신화",
+              "피닉스, 발키리, 켈피, 노움, 옛 신들이 채색 피규어로 받침 위에 섭니다."
+            ],
+            "en": [
+              "Myths on a tabletop",
+              "Phoenix, valkyrie, kelpie, gnome and old gods stand on their bases as painted figures."
+            ]
+          }
+        ]
+      }
     }
   ]
 }
