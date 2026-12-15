@@ -500,14 +500,14 @@ function tlHead(pre, { title, desc, url, image }) {
 <meta property="og:url" content="${url}">
 <link rel="icon" href="${pre}assets/brand/lee4family-symbol.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${pre}assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#17121f">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="${FONT_CSS}">
 <link rel="stylesheet" href="${pre}assets/site.css">
 </head>
 <body class="tl">
   <header class="top">
-    <a href="${pre}ko/" class="logo"><img src="${pre}assets/brand/lee4family-horizontal.svg" alt="Lee4Family" height="40"></a>
+    <a href="${pre}ko/" class="logo"><img src="${pre}assets/brand/lee4family-horizontal-dark.svg" alt="Lee4Family" height="36"></a>
   </header>
   <main>`;
 }
