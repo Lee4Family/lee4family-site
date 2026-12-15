@@ -257,8 +257,12 @@ const genreOf = (g, t) => (g.about && (g.about.genre[t.lang] || g.about.genre.en
 const colorOf = (g) => g.color || { tone: "#3a2f4a", ground: "#f1eef3", dark: false };
 
 // "STOVE 출시 · Steam 곧 출시" — 스토어마다 상태가 다르면 하나씩
-const storeLine = (g, t) => [{ kind: (g.store && g.store.kind) || "play", status: g.status }, ...((g.store && g.store.also) || [])]
-  .map((s) => (t.lang === "en" ? `${t.status[s.status]} on ${STORES[s.kind]}` : `${STORES[s.kind]} ${t.status[s.status]}`)).join(" · ");
+const storeStates = (g, t) => [{ kind: (g.store && g.store.kind) || "play", status: g.status }, ...((g.store && g.store.also) || [])]
+  .map((s) => ({ status: s.status, text: t.lang === "en" ? `${t.status[s.status]} on ${STORES[s.kind]}` : `${STORES[s.kind]} ${t.status[s.status]}` }));
+const storeLine = (g, t) => storeStates(g, t).map((s) => s.text).join(" · ");
+// 카드의 출시 상태 — 스토어마다 한 줄, 아직 스토어에 없으면 상태만
+const badges = (g, t) => (["live", "soon"].includes(g.status) ? storeStates(g, t) : [{ status: g.status, text: t.status[g.status] }])
+  .map((s) => `<span class="badge ${s.status}">${s.text}</span>`).join("");
 
 function links(g, t) {
   const out = [];
@@ -269,12 +273,13 @@ function links(g, t) {
 
 const faceOf = (g) => (exists(`assets/${g.slug}/card.webp`) ? `assets/${g.slug}/card.webp` : `assets/${g.slug}/icon.webp`);
 
-// 카드 = 그림 + 이름 + 장르만. 누르면 주소가 #<slug> 로 바뀌고 자세한 소개(dialog)가 열린다
+// 카드 = 그림 + 이름 + 장르 + 출시 상태만(출시 · 곧 출시는 스토어 이름까지). 누르면 주소가 #<slug> 로 바뀌고 자세한 소개(dialog)가 열린다
 const card = (g, t, pre) => `
         <a class="card" href="#${g.slug}" data-cat="${groupKey(g)}" data-slug="${g.slug}" style="--tone:${colorOf(g).tone}">
           <span class="face"><img src="${pre}${faceOf(g)}" alt="" width="640" height="800"></span>
           <b>${esc(nameOf(g, t))}</b>
-          <small>${esc(genreOf(g, t))}${g.status === "live" ? "" : ` · ${t.status[g.status]}`}</small>
+          <small>${esc(genreOf(g, t))}</small>
+          ${badges(g, t)}
         </a>`;
 
 // 자세한 소개 — 카드 그림이 그대로 커지며 이어진다(view transition). 그림 · 영상은 열 때 받는다
