@@ -49,6 +49,8 @@ h2 { font-family: var(--display); font-weight: 600; font-size: 26px; margin: 0 0
 .btn.primary { background: var(--ink); color: var(--cream); }
 .btn.primary:hover { background: var(--orange); }
 .btn.ghost { border: 1.5px dashed var(--ink-soft); color: var(--ink-soft); }
+.btn.second { border: 1.5px solid var(--ink); color: var(--ink); padding-block: 6.5px; }
+.btn.second:hover { border-color: var(--orange); color: var(--orange); }
 .links { font-size: 14px; }
 .links a { color: var(--ink-soft); }
 .lang {

@@ -82,10 +82,10 @@ const T = {
     nav: { games: "Games", characters: "Characters", studio: "Studio", news: "News" },
     eyebrow: "Lee4Family Game Studio",
     hero: "Games,<br>made by a family.",
-    heroSub: "We make games for PC and mobile — from action roguelites on Steam to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.",
+    heroSub: "We make games for PC and mobile — from action roguelites to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.",
     seeGames: "See our games", newTag: "NEW",
     games: "Our games", gamesSub: "PC action, mobile roguelikes and quick puzzles — pick one and play.",
-    groups: { pc: ["PC games", "Action and roguelikes on Steam."], mobile: ["Mobile games", "RPGs and roguelikes for your phone."], puzzle: ["Puzzle games", "Quick puzzles for a short break — with Hwani and Nyamo."] },
+    groups: { pc: ["PC games", "Action and roguelikes on STOVE and Steam."], mobile: ["Mobile games", "RPGs and roguelikes for your phone."], puzzle: ["Puzzle games", "Quick puzzles for a short break — with Hwani and Nyamo."] },
     status: { live: "Out now", soon: "Coming soon", testing: "Closed test", dev: "In development" },
     getIt: (s) => (s === "play" ? "Get it on Google Play" : `View on ${STORES[s]}`), soonBtn: (s) => `Coming soon to ${STORES[s]}`,
     soonLink: (s) => (s === "steam" ? "Wishlist on Steam" : `View on ${STORES[s]}`),
@@ -117,7 +117,7 @@ const T = {
     heroSub: "PC 액션 로그라이트부터 모바일 카드 로그라이크, 가볍게 즐기는 퍼즐까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.",
     seeGames: "게임 보기", newTag: "NEW",
     games: "우리 게임", gamesSub: "PC 액션, 모바일 로그라이크, 짧게 즐기는 퍼즐까지 — 골라서 해 보세요.",
-    groups: { pc: ["PC 게임", "Steam 에서 즐기는 액션 · 로그라이크."], mobile: ["모바일 게임", "폰으로 즐기는 RPG · 로그라이크."], puzzle: ["퍼즐 게임", "짧게 쉬어 가는 퍼즐 — 화니와 냐모가 나와요."] },
+    groups: { pc: ["PC 게임", "STOVE · Steam 에서 만나는 액션 · 로그라이크."], mobile: ["모바일 게임", "폰으로 즐기는 RPG · 로그라이크."], puzzle: ["퍼즐 게임", "짧게 쉬어 가는 퍼즐 — 화니와 냐모가 나와요."] },
     status: { live: "출시", soon: "곧 출시", testing: "비공개 테스트", dev: "개발 중" },
     getIt: (s) => (s === "play" ? "Google Play 에서 받기" : `${STORES[s]} 에서 보기`), soonBtn: (s) => `${STORES[s]} 곧 출시`,
     soonLink: (s) => (s === "steam" ? "Steam 에서 찜하기" : `${STORES[s]} 에서 보기`),
@@ -157,6 +157,13 @@ function storeHref(g, lang) {
   return (g.store && g.store.url) || (kind === "play" ? `https://play.google.com/store/apps/details?id=${g.package}&hl=${lang}` : "");
 }
 
+// 스토어 이름 — 다른 스토어(store.also)까지 "STOVE · Steam" 처럼
+const storeNames = (g) => [(g.store && g.store.kind) || "play", ...((g.store && g.store.also) || []).map((s) => s.kind)].map((k) => STORES[k]).join(" · ");
+
+// 다른 스토어 버튼(store.also) — 그 스토어의 상태로: live = 보기 · soon = 찜하기
+const alsoActions = (g, t) => ((g.store && g.store.also) || []).filter((s) => s.url)
+  .map((s) => `<a class="btn second" href="${s.url}" rel="noopener">${s.status === "live" ? t.getIt(s.kind) : t.soonLink(s.kind)}</a>`).join("");
+
 function action(g, t, pre) {
   const kind = (g.store && g.store.kind) || "play";
   const name = g.name[t.lang] || g.name.en;
@@ -176,13 +183,12 @@ function card(g, t, pre) {
   const name = g.name[lang] || g.name.en;
   const feat = featOf(g, lang);
   const icon = `assets/${g.slug}/icon.webp`;
-  const kind = (g.store && g.store.kind) || "play";
   const links = [];
   if (g.links.guide) links.push(`<a href="${POLICY_BASE}${g.links.guide[lang] || g.links.guide.en}">${t.guide}</a>`);
   if (g.links.privacy) links.push(`<a href="${POLICY_BASE}${g.links.privacy}">${t.privacy}</a>`);
   return `
         <article class="card" id="${g.slug}" data-group="${groupKey(g)}" data-status="${g.status}">
-          <div class="art">${feat ? `<img src="${pre}${feat}" alt="" width="1024" height="500" loading="lazy">` : `<div class="placeholder"><img src="${pre}assets/brand/lee4family-symbol.svg" alt="" width="56" height="56"><span>${esc(g.platform)} · ${STORES[kind]}</span></div>`}
+          <div class="art">${feat ? `<img src="${pre}${feat}" alt="" width="1024" height="500" loading="lazy">` : `<div class="placeholder"><img src="${pre}assets/brand/lee4family-symbol.svg" alt="" width="56" height="56"><span>${esc(g.platform)} · ${storeNames(g)}</span></div>`}
             <span class="chip ${g.status}">${t.status[g.status]}</span>
           </div>
           <div class="body">
@@ -190,11 +196,11 @@ function card(g, t, pre) {
               ${exists(icon) ? `<img class="icon" src="${pre}${icon}" alt="" width="56" height="56" loading="lazy">` : ""}
               <div>
                 <h3>${esc(name)}</h3>
-                <span class="platform">${esc(g.platform)} · ${STORES[kind]}</span>
+                <span class="platform">${esc(g.platform)} · ${storeNames(g)}</span>
               </div>
             </div>
             <p>${esc(g.pitch[lang] || g.pitch.en)}</p>
-            <div class="actions">${action(g, t, pre)}${links.length ? `<span class="links">${links.join(" · ")}</span>` : ""}</div>
+            <div class="actions">${action(g, t, pre)}${alsoActions(g, t)}${links.length ? `<span class="links">${links.join(" · ")}</span>` : ""}</div>
           </div>
         </article>`;
 }
