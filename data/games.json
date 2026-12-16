@@ -819,10 +819,11 @@
     },
     {
       "slug": "figure-keep",
-      "status": "dev",
+      "status": "soon",
       "platform": "PC",
       "store": {
-        "kind": "steam"
+        "kind": "steam",
+        "url": "https://store.steampowered.com/app/5786860/"
       },
       "name": {
         "en": "Figure Keep",
@@ -839,7 +840,7 @@
         },
         "hero": "JProject07-FigureKeep/Docs/Release/Store/library_hero.png",
         "heroCrop": [
-          620,
+          545,
           0,
           1240,
           1240
