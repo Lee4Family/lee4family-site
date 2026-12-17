@@ -27,6 +27,18 @@
   ],
   "news": [
     {
+      "date": "2026-12-17",
+      "game": "floor-zero",
+      "title": {
+        "en": "Floor Zero: Hunters is out on Steam",
+        "ko": "플로어 제로: 헌터스, Steam 출시"
+      },
+      "text": {
+        "en": "Our first PC game is now in Early Access on Steam too — 20% off for the first two weeks.",
+        "ko": "첫 PC 게임이 Steam 에도 앞서 해보기로 나왔어요 — 출시 2주 동안 20% 할인."
+      }
+    },
+    {
       "date": "2026-12-15",
       "game": "floor-zero",
       "title": {
