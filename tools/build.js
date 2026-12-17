@@ -147,12 +147,12 @@ const studio = JSON.parse(fs.readFileSync(path.join(SITE, "data", "studio.json")
 
 const T = {
   en: {
-    lang: "en", title: "Lee4Family — Games, made by a family",
-    desc: "Lee4Family is a family-run game studio making games for mobile and PC.",
+    lang: "en", title: "Lee4Family — Games made solo, cheered on by family",
+    desc: "Lee4Family is a one-person game studio making games for mobile and PC — with a family cheering it on.",
     nav: { games: "Games", characters: "Characters", studio: "Studio", news: "News" },
     eyebrow: "Lee4Family Game Studio",
-    hero: "Games,<br>made by a family.",
-    heroSub: "We make games for PC and mobile — from action roguelites to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.",
+    hero: "Games, made solo —<br>cheered on by family.",
+    heroSub: "I make games for PC and mobile — from action roguelites to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.",
     seeGames: "See our games", newTag: "NEW",
     games: "Our games", gamesSub: "PC action, mobile roguelikes and quick puzzles — pick one and play.",
     groups: { pc: ["PC games", "Action and roguelikes on STOVE and Steam."], mobile: ["Mobile games", "RPGs and roguelikes for your phone."], puzzle: ["Puzzle games", "Quick puzzles for a short break — with Hwani and Nyamo."] },
@@ -165,11 +165,11 @@ const T = {
     characters: "Meet the characters", charactersSub: "Friendly faces you'll meet across our games.", appearsIn: "Appears in",
     cats: { all: "All", pc: "PC", mobile: "Mobile", puzzle: "Puzzle" }, prev: "Previous game", next: "Next game", close: "Close", others: "More games",
     studio: "A small studio, made at home",
-    studioText: "Lee4Family is a family-run game studio. We make small, warm games we would love to play ourselves — and every one is played by friends and testers before it ships.",
+    studioText: "Lee4Family is a one-person game studio, named for the family that cheers it on — Hwani stars in the games, and the family plays them first. I make small, warm games I would love to play myself, and every one is played by friends and testers before it ships.",
     stats: { live: "Out now", testing: "In testing & review", dev: "In development" },
     pillars: [
       ["Quick to pick up", "Short sessions with real depth — for the bus ride or a whole evening."],
-      ["Made by a family", "Our dog Hwani is the main character. Really."],
+      ["Family by my side", "Our dog Hwani is the main character. Really."],
       ["Played before it ships", "Every game goes through closed testing with real players first."],
     ],
     news: "News",
@@ -180,11 +180,11 @@ const T = {
     dateFmt: (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }),
   },
   ko: {
-    lang: "ko", title: "Lee4Family — 가족이 함께 만드는 게임",
-    desc: "Lee4Family 는 가족이 함께 꾸리는 게임 스튜디오예요. 모바일과 PC 게임을 만듭니다.",
+    lang: "ko", title: "Lee4Family — 혼자 만들고 가족이 응원하는 게임",
+    desc: "Lee4Family 는 혼자 만드는 1인 게임 스튜디오예요. 가족의 응원을 받으며 모바일과 PC 게임을 만듭니다.",
     nav: { games: "게임", characters: "캐릭터", studio: "스튜디오", news: "소식" },
     eyebrow: "Lee4Family 게임 스튜디오",
-    hero: "가족이 함께<br>만드는 게임.",
+    hero: "혼자 만들고,<br>가족이 응원하는 게임.",
     heroSub: "PC 액션 로그라이트부터 모바일 카드 로그라이크, 가볍게 즐기는 퍼즐까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.",
     seeGames: "게임 보기", newTag: "NEW",
     games: "우리 게임", gamesSub: "PC 액션, 모바일 로그라이크, 짧게 즐기는 퍼즐까지 — 골라서 해 보세요.",
@@ -196,11 +196,11 @@ const T = {
     characters: "캐릭터 소개", charactersSub: "우리 게임 곳곳에서 만나는 친구들이에요.", appearsIn: "나오는 게임",
     cats: { all: "전체", pc: "PC", mobile: "모바일", puzzle: "퍼즐" }, prev: "이전 게임", next: "다음 게임", close: "닫기", others: "다른 게임",
     studio: "집에서 만드는 작은 스튜디오",
-    studioText: "Lee4Family 는 가족이 함께 꾸리는 게임 스튜디오예요. 우리가 하고 싶은 작고 따뜻한 게임을 만들고, 모든 게임은 출시 전에 지인과 테스터가 먼저 해 봐요.",
+    studioText: "Lee4Family 는 한 사람이 만드는 1인 게임 스튜디오예요. 이름처럼 가족이 곁에서 함께해요 — 화니는 주인공, 가족은 첫 테스터. 하고 싶은 작고 따뜻한 게임을 만들고, 모든 게임은 출시 전에 지인과 테스터가 먼저 해 봐요.",
     stats: { live: "출시", testing: "테스트 · 심의 중", dev: "만드는 중" },
     pillars: [
       ["쉽게 시작", "짧게 해도 재밌고, 오래 하면 깊어지는 게임."],
-      ["가족이 만든", "우리 집 강아지 화니가 메인 캐릭터예요. 진짜로요."],
+      ["가족과 함께", "우리 집 강아지 화니가 메인 캐릭터예요. 진짜로요."],
       ["먼저 해 보고 출시", "모든 게임은 비공개 테스트에서 실제 플레이어가 먼저 해 봐요."],
     ],
     news: "소식",
@@ -553,7 +553,7 @@ function testPage(testing, live) {
     url: `${DOMAIN}test/`, image: `${DOMAIN}assets/brand/og.png`,
   })}
     <h1>비공개 테스트</h1>
-    <p class="lead">우리 가족이 만든 게임을 먼저 해 보고 의견을 들려주세요. 고마워요!</p>${STEPS}
+    <p class="lead">Lee4Family 의 새 게임을 먼저 해 보고 의견을 들려주세요. 고마워요!</p>${STEPS}
     <h2>테스트 중</h2>
     <ul class="games">${testing.map((g) => row(g, testButtons(g))).join("")}
     </ul>
