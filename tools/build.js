@@ -15,7 +15,8 @@ const DOMAIN = "https://lee4family.com/";
 const STORES = { play: "Google Play", stove: "STOVE", steam: "Steam" };
 
 const data = JSON.parse(fs.readFileSync(path.join(SITE, "data", "games.json"), "utf8"));
-const games = data.games;
+const games = data.games.filter((g) => g.status !== "shelved");
+const shelved = data.games.filter((g) => g.status === "shelved"); // 보류 — 메인 · 목록 · games.json 에서 빠지고 test/<slug>/ 만 "테스트를 마쳤어요"로 남는다
 
 // ---------- 그림 ----------
 async function buildArt() {
@@ -549,19 +550,20 @@ function testPage(testing, live) {
       </li>`;
   return `${tlHead(pre, {
     title: "Lee4Family 비공개 테스트",
-    desc: `게임 ${testing.length}개 테스트 중 — 폰에서 열고 "테스터 되기"만 누르면 돼요.`,
+    desc: testing.length ? `게임 ${testing.length}개 테스트 중 — 폰에서 열고 "테스터 되기"만 누르면 돼요.` : "지금은 테스트 중인 게임이 없어요. 출시한 게임을 만나 보세요.",
     url: `${DOMAIN}test/`, image: `${DOMAIN}assets/brand/og.png`,
   })}
     <h1>비공개 테스트</h1>
-    <p class="lead">Lee4Family 의 새 게임을 먼저 해 보고 의견을 들려주세요. 고마워요!</p>${STEPS}
+    <p class="lead">Lee4Family 의 새 게임을 먼저 해 보고 의견을 들려주세요. 고마워요!</p>${testing.length ? `${STEPS}
     <h2>테스트 중</h2>
     <ul class="games">${testing.map((g) => row(g, testButtons(g))).join("")}
-    </ul>
+    </ul>` : `
+    <p class="notice"><b>지금은 테스트 중인 게임이 없어요.</b> 새 게임이 준비되면 여기에 올라와요.</p>`}
     ${live.length ? `<h2>출시했어요</h2>
     <p class="sub">테스트해 주신 덕분이에요. 별점 · 리뷰 하나가 큰 힘이 돼요.</p>
     <ul class="games">${live.map((g) => row(g, liveButton(g))).join("")}
     </ul>
-    <p class="notice"><b>출시한 게임은 테스트 앱을 지우셔도 돼요.</b> 계속 하실 분은 그대로 두면 정식판으로 업데이트돼요. 위 "테스트 중" 게임은 아직 14일 동안 지우지 말아 주세요.</p>` : ""}${tlFoot(pre, "")}`;
+    <p class="notice"><b>출시한 게임은 테스트 앱을 지우셔도 돼요.</b> 계속 하실 분은 그대로 두면 정식판으로 업데이트돼요.${testing.length ? ` 위 "테스트 중" 게임은 아직 14일 동안 지우지 말아 주세요.` : ""}</p>` : ""}${tlFoot(pre, "", !testing.length)}`;
 }
 
 // 출시한 게임 페이지에 붙는 것 — games.json 선택 칸 `launch`: { "since", "note": { "ko" } } · `art.shots`(스크린샷 → assets/<slug>/shot-N.webp)
@@ -575,6 +577,20 @@ function launchBlock(g, pre, testing) {
     <div class="shots">${shots.map((s) => `<img src="${pre}${s}" alt="" width="540" height="960" loading="lazy">`).join("")}</div>` : ""}
     ${liveButton(g)}
     <p class="notice"><b>테스트 앱은 이제 지우셔도 돼요.</b> ${esc(koName(g))} 테스트는 끝났어요 — 계속 하실 분은 그대로 두면 정식판으로 업데이트돼요.${others.length ? `<br><b>아직 테스트 중인 게임은 지우지 말아 주세요:</b> ${others.map((t) => `<a href="${pre}test/#${t.slug}">${esc(koName(t))}</a>`).join(" · ")} — 14일 동안 깔려 있어야 출시할 수 있어요.` : ""}</p>`;
+}
+
+// 보류한 게임 — 예전에 카톡으로 보낸 요청 링크가 살아 있게 "마쳤어요" 한 장만
+function shelvedTestPage(g) {
+  const pre = "../../";
+  const name = koName(g);
+  return `${tlHead(pre, {
+    title: `${name} 테스트를 마쳤어요 — Lee4Family`,
+    desc: "테스트해 주셔서 고마워요.",
+    url: `${DOMAIN}test/${g.slug}/`, image: `${DOMAIN}assets/brand/og.png`,
+  })}
+    <h1>${esc(name)}</h1>
+    <p class="lead"><b>테스트를 마쳤어요.</b> 해 봐 주셔서 정말 고마워요. 이 게임은 출시를 잠시 미루기로 했어요.</p>
+    <p class="notice"><b>테스트 앱은 이제 지우셔도 돼요.</b></p>${tlFoot(pre, `<a href="${pre}test/">출시한 게임 보기</a>`, true)}`;
 }
 
 // 게임 하나 — games.json 의 선택 칸 `test`: { "since": "YYYY-MM-DD", "focus": { "ko": ["봐 줬으면 하는 것", …] } }
@@ -625,6 +641,11 @@ function buildTestPages() {
     fs.mkdirSync(path.join(SITE, "test", g.slug), { recursive: true });
     fs.writeFileSync(path.join(SITE, "test", g.slug, "index.html"), gameTestPage(g, testing));
     made.push(g.slug);
+  }
+  for (const g of shelved) {
+    fs.mkdirSync(path.join(SITE, "test", g.slug), { recursive: true });
+    fs.writeFileSync(path.join(SITE, "test", g.slug, "index.html"), shelvedTestPage(g));
+    made.push(`${g.slug}(보류)`);
   }
   return made;
 }
