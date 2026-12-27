@@ -76,7 +76,13 @@ async function buildArt() {
     fs.copyFileSync(path.join(logo, f), path.join(SITE, "assets", "brand", f));
   }
   await sharp(path.join(logo, "lee4family-symbol-cream_512.png")).resize(180).png().toFile(path.join(SITE, "assets", "brand", "apple-touch-icon.png"));
-  await sharp(path.join(logo, "lee4family-symbol-cream_512.png")).resize(1200, 630, { fit: "contain", background: "#F2E9D6" }).png().toFile(path.join(SITE, "assets", "brand", "og.png"));
+  // 첫 화면 배너 · 링크 미리보기 그림 = 유튜브 채널 배너와 같은 그림(HQ T864) — 넓은 화면용 띠, 폰용 정사각, 제목이 든 og
+  const banner = path.join(ROOT, "JProject-HQ", "Brand", "youtube", "drafts2", "real_three.jpg");
+  const bannerTitled = path.join(ROOT, "JProject-HQ", "Brand", "youtube", "lee4family-youtube-banner-v2_2560x1440.jpg");
+  const brandOut = (f) => path.join(SITE, "assets", "brand", f);
+  await sharp(banner).extract({ left: 0, top: 290, width: 2560, height: 800 }).webp({ quality: 82 }).toFile(brandOut("banner.webp"));
+  await sharp(banner).extract({ left: 1010, top: 290, width: 1100, height: 1150 }).webp({ quality: 80 }).toFile(brandOut("banner-s.webp"));
+  await sharp(bannerTitled).extract({ left: 507, top: 314, width: 1546, height: 812 }).resize(1200, 630).jpeg({ quality: 86 }).toFile(brandOut("og.jpg"));
 }
 
 // 카드(4:5) · 자세한 소개 그림 — 넓은 바탕 그림 두 크기 + 폰용 자른 그림, 가로 스크린샷, 무음 반복 영상
@@ -148,12 +154,12 @@ const studio = JSON.parse(fs.readFileSync(path.join(SITE, "data", "studio.json")
 
 const T = {
   en: {
-    lang: "en", title: "Lee4Family — Making games I'd want to play",
-    desc: "Lee4Family is an indie game studio making games for PC and mobile.",
+    lang: "en", title: "Lee4Family — One dev. Too many monsters.",
+    desc: "Lee4Family is a one-person indie game studio making games for PC and mobile.",
     nav: { games: "Games", characters: "Characters", studio: "Studio", news: "News" },
     eyebrow: "Lee4Family Game Studio",
-    hero: "Making games<br>I'd want to play.",
-    heroSub: "I make games for PC and mobile — from action roguelites to card roguelikes and quick puzzles. Our Maltese, Hwani, stars in some of them.",
+    hero: "One dev.<br>Too many monsters.",
+    heroSub: "I make action roguelites, deckbuilders and puzzles on my own. The monsters keep multiplying.",
     seeGames: "See our games", newTag: "NEW",
     games: "Our games", gamesSub: "PC action, mobile roguelikes and quick puzzles — pick one and play.",
     groups: { pc: ["PC games", "Action and roguelikes on STOVE and Steam."], mobile: ["Mobile games", "RPGs and roguelikes for your phone."], puzzle: ["Puzzle games", "Quick puzzles for a short break — with Hwani and Nyamo."] },
@@ -166,7 +172,7 @@ const T = {
     characters: "Meet the characters", charactersSub: "Friendly faces you'll meet across our games.", appearsIn: "Appears in",
     cats: { all: "All", pc: "PC", mobile: "Mobile", puzzle: "Puzzle" }, prev: "Previous game", next: "Next game", close: "Close", others: "More games",
     studio: "A small studio, made at home",
-    studioText: "Lee4Family is a one-person game studio, named after the family — Hwani stars in the games, and the family plays them first. I make small, warm games I would love to play myself, and every one is played by friends and testers before it ships.",
+    studioText: "Lee4Family is a one-person game studio. I make the games I would love to play myself, and every one is played by friends and testers before it ships.",
     stats: { live: "Out now", testing: "In testing & review", dev: "In development" },
     pillars: [
       ["Quick to pick up", "Short sessions with real depth — for the bus ride or a whole evening."],
@@ -181,12 +187,12 @@ const T = {
     dateFmt: (d) => new Date(`${d}T00:00:00`).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }),
   },
   ko: {
-    lang: "ko", title: "Lee4Family — 직접 해 보고 싶은 게임을 만들어요",
-    desc: "Lee4Family 는 PC · 모바일 게임을 만드는 인디 게임 스튜디오예요.",
+    lang: "ko", title: "Lee4Family — 개발자 한 명, 몬스터는 산더미.",
+    desc: "Lee4Family 는 PC · 모바일 게임을 만드는 1인 인디 게임 스튜디오예요.",
     nav: { games: "게임", characters: "캐릭터", studio: "스튜디오", news: "소식" },
     eyebrow: "Lee4Family 게임 스튜디오",
-    hero: "직접 해 보고 싶은<br>게임을 만들어요.",
-    heroSub: "PC 액션 로그라이트부터 모바일 카드 로그라이크, 가볍게 즐기는 퍼즐까지 만들어요. 우리 집 말티즈 화니도 게임에 나와요.",
+    hero: "개발자 한 명,<br>몬스터는 산더미.",
+    heroSub: "액션 로그라이트, 덱빌더, 퍼즐을 혼자 만들어요. 몬스터는 계속 늘어나는 중이에요.",
     seeGames: "게임 보기", newTag: "NEW",
     games: "우리 게임", gamesSub: "PC 액션, 모바일 로그라이크, 짧게 즐기는 퍼즐까지 — 골라서 해 보세요.",
     groups: { pc: ["PC 게임", "STOVE · Steam 에서 만나는 액션 · 로그라이크."], mobile: ["모바일 게임", "폰으로 즐기는 RPG · 로그라이크."], puzzle: ["퍼즐 게임", "짧게 쉬어 가는 퍼즐 — 화니와 냐모가 나와요."] },
@@ -197,7 +203,7 @@ const T = {
     characters: "캐릭터 소개", charactersSub: "우리 게임 곳곳에서 만나는 친구들이에요.", appearsIn: "나오는 게임",
     cats: { all: "전체", pc: "PC", mobile: "모바일", puzzle: "퍼즐" }, prev: "이전 게임", next: "다음 게임", close: "닫기", others: "다른 게임",
     studio: "집에서 만드는 작은 스튜디오",
-    studioText: "Lee4Family 는 한 사람이 만드는 1인 게임 스튜디오예요. 이름은 가족에서 왔어요 — 화니는 주인공, 가족은 첫 테스터. 하고 싶은 작고 따뜻한 게임을 만들고, 모든 게임은 출시 전에 지인과 테스터가 먼저 해 봐요.",
+    studioText: "Lee4Family 는 한 사람이 만드는 1인 게임 스튜디오예요. 직접 하고 싶은 게임을 만들고, 모든 게임은 출시 전에 지인과 테스터가 먼저 해 봐요.",
     stats: { live: "출시", testing: "테스트 · 심의 중", dev: "만드는 중" },
     pillars: [
       ["쉽게 시작", "짧게 해도 재밌고, 오래 하면 깊어지는 게임."],
@@ -385,7 +391,7 @@ function page(t, pre, selfUrl, otherHref) {
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(t.title)}">
 <meta property="og:description" content="${esc(t.desc)}">
-<meta property="og:image" content="${DOMAIN}assets/brand/og.png">
+<meta property="og:image" content="${DOMAIN}assets/brand/og.jpg">
 <meta property="og:url" content="${selfUrl}">
 <link rel="icon" href="${pre}assets/brand/lee4family-symbol.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${pre}assets/brand/apple-touch-icon.png">
@@ -401,12 +407,16 @@ function page(t, pre, selfUrl, otherHref) {
   </header>
 
   <main>
+  <section class="banner">
+    <picture><source media="(max-width: 700px)" srcset="${pre}assets/brand/banner-s.webp"><img src="${pre}assets/brand/banner.webp" width="2560" height="800" alt="" fetchpriority="high"></picture>
+    <div class="wrap">
+      <h1>${t.hero}</h1>
+      <p>${t.heroSub}</p>
+    </div>
+  </section>
+
   <section class="shelf" id="games">
     <div class="wrap">
-      <div class="intro">
-        <h1>${t.hero.replace("<br>", " ")}</h1>
-        <p>${t.heroSub}</p>
-      </div>
       <div class="cats" role="group" aria-label="${t.games}">${cats.map((k) => `
         <button type="button" data-cat="${k}" aria-pressed="${k === "all"}">${t.cats[k]} <span>${inCat(k)}</span></button>`).join("")}
       </div>
@@ -551,7 +561,7 @@ function testPage(testing, live) {
   return `${tlHead(pre, {
     title: "Lee4Family 비공개 테스트",
     desc: testing.length ? `게임 ${testing.length}개 테스트 중 — 폰에서 열고 "테스터 되기"만 누르면 돼요.` : "지금은 테스트 중인 게임이 없어요. 출시한 게임을 만나 보세요.",
-    url: `${DOMAIN}test/`, image: `${DOMAIN}assets/brand/og.png`,
+    url: `${DOMAIN}test/`, image: `${DOMAIN}assets/brand/og.jpg`,
   })}
     <h1>비공개 테스트</h1>
     <p class="lead">Lee4Family 의 새 게임을 먼저 해 보고 의견을 들려주세요. 고마워요!</p>${testing.length ? `${STEPS}
@@ -586,7 +596,7 @@ function shelvedTestPage(g) {
   return `${tlHead(pre, {
     title: `${name} 테스트를 마쳤어요 — Lee4Family`,
     desc: "테스트해 주셔서 고마워요.",
-    url: `${DOMAIN}test/${g.slug}/`, image: `${DOMAIN}assets/brand/og.png`,
+    url: `${DOMAIN}test/${g.slug}/`, image: `${DOMAIN}assets/brand/og.jpg`,
   })}
     <h1>${esc(name)}</h1>
     <p class="lead"><b>테스트를 마쳤어요.</b> 해 봐 주셔서 정말 고마워요. 이 게임은 출시를 잠시 미루기로 했어요.</p>
@@ -612,7 +622,7 @@ function gameTestPage(g, testing = []) {
   return `${tlHead(pre, {
     title: isLive ? `${name} — 출시했어요 · Lee4Family` : `${name} 비공개 테스트 — Lee4Family`,
     desc: isLive ? koPitch(g) : `${koPitch(g)} 출시 전에 먼저 해 봐 주세요!`,
-    url: `${DOMAIN}test/${g.slug}/`, image: feat ? `${DOMAIN}${feat}` : `${DOMAIN}assets/brand/og.png`,
+    url: `${DOMAIN}test/${g.slug}/`, image: feat ? `${DOMAIN}${feat}` : `${DOMAIN}assets/brand/og.jpg`,
   })}
     <article class="hero-game">
       ${feat ? `<img class="feature" src="${pre}${feat}" alt="" width="1024" height="500">` : ""}
